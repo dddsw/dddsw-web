@@ -1,11 +1,48 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:best-practices", ":automergeMinor"],
+	"extends": ["config:best-practices", ":automergeMinor", ":automergeDigest"],
 	"packageRules": [
 		{
-			"description": "The Playwright test runner and its Docker image must be the same version, or the browsers are missing in CI",
+			"description": "The Playwright test runner and its Docker image must be the same version, or the browsers are missing in CI. They only run tests, so automerge every update including majors",
 			"matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
-			"groupName": "Playwright"
+			"groupName": "Playwright",
+			"automerge": true
+		},
+		{
+			"description": "GitHub Actions run in CI before merge, so a broken one is caught; group them and automerge every update including majors",
+			"matchManagers": ["github-actions"],
+			"groupName": "GitHub Actions",
+			"automerge": true
+		},
+		{
+			"description": "Svelte, SvelteKit and Vite, which SvelteKit builds with, move together",
+			"matchPackageNames": ["svelte", "svelte-check", "@sveltejs/*", "vite"],
+			"groupName": "Svelte"
+		},
+		{
+			"description": "Skeleton's core and Svelte packages are released together",
+			"matchPackageNames": ["@skeletonlabs/*"],
+			"groupName": "Skeleton"
+		},
+		{
+			"description": "Font Awesome icon packages are released together",
+			"matchPackageNames": ["@fortawesome/*"],
+			"groupName": "Font Awesome"
+		},
+		{
+			"description": "Linters, formatters and the pre-commit hooks that run them",
+			"matchPackageNames": [
+				"eslint",
+				"@eslint/*",
+				"eslint-*",
+				"typescript-eslint",
+				"globals",
+				"prettier",
+				"prettier-plugin-*",
+				"lint-staged",
+				"husky"
+			],
+			"groupName": "Linting and formatting"
 		}
 	]
 }
