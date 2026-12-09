@@ -9,10 +9,40 @@
 			"automerge": true
 		},
 		{
-			"description": "GitHub Actions run in CI before merge, so a broken one is caught; automerge their majors too",
+			"description": "GitHub Actions run in CI before merge, so a broken one is caught; group them and automerge every update including majors",
 			"matchManagers": ["github-actions"],
-			"matchUpdateTypes": ["major"],
+			"groupName": "GitHub Actions",
 			"automerge": true
+		},
+		{
+			"description": "Svelte, SvelteKit and Vite, which SvelteKit builds with, move together",
+			"matchPackageNames": ["svelte", "svelte-check", "@sveltejs/*", "vite"],
+			"groupName": "Svelte"
+		},
+		{
+			"description": "Skeleton's core and Svelte packages are released together",
+			"matchPackageNames": ["@skeletonlabs/*"],
+			"groupName": "Skeleton"
+		},
+		{
+			"description": "Font Awesome icon packages are released together",
+			"matchPackageNames": ["@fortawesome/*"],
+			"groupName": "Font Awesome"
+		},
+		{
+			"description": "Linters, formatters and the pre-commit hooks that run them",
+			"matchPackageNames": [
+				"eslint",
+				"@eslint/*",
+				"eslint-*",
+				"typescript-eslint",
+				"globals",
+				"prettier",
+				"prettier-plugin-*",
+				"lint-staged",
+				"husky"
+			],
+			"groupName": "Linting and formatting"
 		}
 	]
 }
