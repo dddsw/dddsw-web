@@ -44,7 +44,7 @@
 		"lint-staged": "17.6.1",
 		"prettier": "3.10.1",
 		"prettier-plugin-svelte": "4.1.1",
-		"satori": "0.63.2",
+		"satori": "0.64.3",
 		"svelte": "5.57.3",
 		"svelte-check": "4.7.8",
 		"tailwindcss": "4.3.3",
