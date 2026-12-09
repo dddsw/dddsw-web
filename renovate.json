@@ -1,7 +1,11 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices",
-    ":automergeMinor"
-  ]
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:best-practices", ":automergeMinor"],
+	"packageRules": [
+		{
+			"description": "The Playwright test runner and its Docker image must be the same version, or the browsers are missing in CI",
+			"matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+			"groupName": "Playwright"
+		}
+	]
 }
