@@ -3,9 +3,10 @@
 	"extends": ["config:best-practices", ":automergeMinor", ":automergeDigest"],
 	"packageRules": [
 		{
-			"description": "The Playwright test runner and its Docker image must be the same version, or the browsers are missing in CI",
+			"description": "The Playwright test runner and its Docker image must be the same version, or the browsers are missing in CI. They only run tests, so automerge every update including majors",
 			"matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
-			"groupName": "Playwright"
+			"groupName": "Playwright",
+			"automerge": true
 		},
 		{
 			"description": "GitHub Actions run in CI before merge, so a broken one is caught; automerge their majors too",
