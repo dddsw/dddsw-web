@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // The featured header button and the schedule/speakers links follow the milestones in
-// src/lib/milestones.ts. With none reached they are hidden, and ?preview=... shows them for testing.
+// src/lib/milestones.ts. playwright.config.ts pins the time to before any opens, so they are hidden, and ?preview=... shows them for testing.
 test.describe('featured header button', () => {
 	const featured = /Tickets|Vote on sessions|Submit a talk/;
 

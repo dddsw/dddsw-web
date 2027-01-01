@@ -10,6 +10,10 @@ process.env.PLAYWRIGHT_PORT ??= String(await findFreePort());
 const port = Number(process.env.PLAYWRIGHT_PORT);
 const baseURL = `http://127.0.0.1:${port}/`;
 
+// Before any milestone in src/lib/milestones.ts opens, and the day the screenshots were taken. The
+// pages follow those dates, so with the real time the tests would break each time one passed.
+const milestonesNow = '2026-11-14T12:00:00Z';
+
 function findFreePort(): Promise<number> {
 	return new Promise((resolve, reject) => {
 		const server = createServer();
@@ -30,6 +34,7 @@ export default defineConfig({
 	webServer: {
 		// --strictPort: fail loudly rather than drift to another port.
 		command: `npm run dev -- --port ${port} --strictPort`,
+		env: { VITE_MILESTONES_NOW: milestonesNow },
 		url: baseURL,
 		// Never reuse a server: one already on this port could belong to another checkout.
 		reuseExistingServer: false,

@@ -38,13 +38,23 @@ function ordinal(day: number): string {
 
 const MS_PER_DAY = 86_400_000;
 
+/**
+ * The time milestones are judged against. The dev server can pin it with `VITE_MILESTONES_NOW` (an
+ * ISO date-time), which the Playwright tests do so that they don't change as milestones pass.
+ * Ignored in builds. `env` is optional because vite.config.ts can load this file in plain Node.
+ */
+function currentTime(): Date {
+	const pinned = import.meta.env?.DEV ? import.meta.env.VITE_MILESTONES_NOW : undefined;
+	return pinned ? new Date(pinned) : new Date();
+}
+
 export class MilestoneDetails {
 	private status: Status;
 	private targetDate?: Date;
 
 	get hasHappened(): boolean {
 		if (this.status === Status.JustYouWait)
-			return this.targetDate!.getTime() < new Date().getTime();
+			return this.targetDate!.getTime() < currentTime().getTime();
 		return this.status === Status.Done;
 	}
 
@@ -80,7 +90,7 @@ export class MilestoneDetails {
 	}
 
 	/** Whole days from `now` until the date (UTC midnight); negative once passed, undefined with no date. */
-	daysUntil(now: Date = new Date()): number | undefined {
+	daysUntil(now: Date = currentTime()): number | undefined {
 		if (!this.targetDate) return undefined;
 		const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
 		return Math.round((this.targetDate.getTime() - today) / MS_PER_DAY);
@@ -89,7 +99,7 @@ export class MilestoneDetails {
 	willBeHappeningSoon(): boolean {
 		if (!this.targetDate || this.hasHappened) return false;
 
-		const now = new Date();
+		const now = currentTime();
 		const oneMonthFromNowTimestamp = now.setMonth(now.getMonth() + 1);
 
 		return this.targetDate.getTime() < oneMonthFromNowTimestamp;
@@ -111,7 +121,7 @@ export const hasHappened: HasHappened = (milestone) => get(milestone).hasHappene
  */
 export function daysUntil(
 	milestone: Milestone,
-	now: Date = new Date(),
+	now: Date = currentTime(),
 	lookup: (milestone: Milestone) => MilestoneDetails = get
 ): number | undefined {
 	return lookup(milestone).daysUntil(now);
