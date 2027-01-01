@@ -7,6 +7,9 @@ import { event } from '../eventDetails.ts';
 import { cowPath, cowViewBox } from '../cow.ts';
 import {
 	assetFile,
+	cowHeightAt,
+	firstFaintCow,
+	postCow,
 	previewFile,
 	previewWidth,
 	schemes,
@@ -65,7 +68,7 @@ function woffToSfnt(woff: Buffer): Buffer {
 	return Buffer.concat(parts);
 }
 
-const [, , cowWidth, cowHeight] = cowViewBox.split(' ').map(Number);
+const [, , cowWidth] = cowViewBox.split(' ').map(Number);
 
 /** The colours for each scheme: the background, the main cow, and the fainter cows behind it. */
 const colours: Record<Scheme, { background: string; cow: string; faint: string; year: string }> = {
@@ -76,14 +79,14 @@ const colours: Record<Scheme, { background: string; cow: string; faint: string; 
 /** A cow `width` wide, with its left edge at `x` and its feet on `baseline`. */
 function cow(x: number, baseline: number, width: number, fill: string): string {
 	const scale = width / cowWidth;
-	const y = baseline - cowHeight * scale;
+	const y = baseline - cowHeightAt(width);
 	return `<path transform="translate(${x} ${y}) scale(${scale})" fill="${fill}" d="${cowPath}"/>`;
 }
 
 /** The main cow with a herd of fainter, smaller ones trailing off to the left, each in front of the larger one. */
 function herd(scheme: Scheme, right: number, baseline: number, mainWidth: number): string {
 	const { cow: main, faint } = colours[scheme];
-	const first = mainWidth * 0.62;
+	const first = mainWidth * firstFaintCow;
 	const second = mainWidth * 0.42;
 	const mainX = right - mainWidth;
 	// Each smaller cow overlaps the larger one beside it, standing in front of it.
@@ -98,7 +101,8 @@ function herd(scheme: Scheme, right: number, baseline: number, mainWidth: number
 }
 
 /** Each kind of image places its cows differently, so there's room for words on posts. */
-function layout({ kind, width, height, wordmark }: SocialAsset, scheme: Scheme): string {
+function layout(asset: SocialAsset, scheme: Scheme): string {
+	const { kind, width, height, wordmark } = asset;
 	if (kind === 'avatar' && wordmark) {
 		// The cow with the name and year under it, as in the site header, the pair centred and well
 		// inside the circle crop.
@@ -106,7 +110,7 @@ function layout({ kind, width, height, wordmark }: SocialAsset, scheme: Scheme):
 		const fontSize = width * 0.12;
 		const capHeight = fontSize * 0.7;
 		const gap = width * 0.06;
-		const cowHeightPx = (w * cowHeight) / cowWidth;
+		const cowHeightPx = cowHeightAt(w);
 		const top = (height - (cowHeightPx + gap + capHeight)) / 2;
 		const { cow: main, year } = colours[scheme];
 		return (
@@ -118,21 +122,15 @@ function layout({ kind, width, height, wordmark }: SocialAsset, scheme: Scheme):
 	if (kind === 'avatar') {
 		// Well inside the circle that most sites crop a profile picture to.
 		const w = width * 0.74;
-		return cow(
-			(width - w) / 2,
-			height / 2 + (w * cowHeight) / cowWidth / 2,
-			w,
-			colours[scheme].cow
-		);
+		return cow((width - w) / 2, height / 2 + cowHeightAt(w) / 2, w, colours[scheme].cow);
 	}
 	if (kind === 'banner') {
 		// On the right, because profile pictures cover the left of a banner.
-		const w = ((height * 0.72) / cowHeight) * cowWidth;
+		const w = (height * 0.72) / cowHeightAt(1);
 		return herd(scheme, width - width * 0.06, height * 0.86, w);
 	}
 	// A post: the herd along the bottom, leaving the top free for words.
-	const w = Math.min(width * 0.62, height * 0.95);
-	const margin = Math.min(width, height) * 0.06;
+	const { width: w, margin } = postCow(asset);
 	return herd(scheme, width - margin, height - margin, w);
 }
 
