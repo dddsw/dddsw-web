@@ -49,6 +49,8 @@ Each test run starts its own dev server on a free port, so it never reuses a dev
 
 The tests generate page previews in different device sizes and test to ensure that they haven't changed. The screenshots are saved under `tests\__screenshots__`. and can be regenerated with `npm run test:update-screenshots`.
 
+The tests run as if it were 14 November 2026, before any milestone opens, so they don't break as dates pass. `playwright.config.ts` sets this with `VITE_MILESTONES_NOW`, which only the dev server reads.
+
 If a visual test fails, look under the attachments in the report for a visual diff.
 
 ## Contributing
@@ -126,7 +128,7 @@ Add one of these to the end of any address to view things that are hidden or clo
 - A preview is remembered for the rest of the browser tab, so you can click around.
 - A previewed featured button has a dashed outline, so it is never mistaken for the real thing.
 - If several featured values are given, the first one wins.
-- A preview only changes what is linked. To see a page's open state, change its milestone in `src/lib/milestones.ts`.
+- A preview only changes what is linked. To see a page's open state, change its milestone in `src/lib/milestones.ts`, or start the dev server with `VITE_MILESTONES_NOW` set to an ISO date-time such as `2027-02-14T12:00:00Z`.
 
 ### Page layout
 
