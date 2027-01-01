@@ -68,7 +68,7 @@ The site is SvelteKit 3 and Svelte 5, styled with [Skeleton](https://www.skeleto
 - Brand colours and fonts live in `src/dddsw-theme.css` (primary 500 is `#ff9930`; text on orange is charcoal for contrast). Global styles are in `src/app.css`.
 - Light and dark mode are toggled with a `dark` class on `<html>`, set by the toggle in the header and remembered in the browser.
 - The **style guide** at `/style-guide` (`src/routes/style-guide`) shows one of every building block (colours, text, links, buttons, tabs, cards, dialogs, toasts and the brand pieces), with the classes to copy. A badge shows which colour mode the page is in, and each light/dark colour pair shows the shade it is using in that mode; flip the header switch to check the other. Use it and as the reference when building pages.
-- Some pages are public but **unlisted**: kept out of the nav, the sitemap and search results (`noindex`). They are listed in `unlistedRoutes` in `src/lib/seo.ts`: `/code-of-conduct/internal`, `/venue-layout`, `/media-assets` and `/style-guide`. A page can also return `noindex: true` from `load`, and add `nofollow: true` to ask search engines not to follow its links (the style guide does).
+- Some pages are public but **unlisted**: kept out of the nav, the sitemap and search results (`noindex`). They are listed in `unlistedRoutes` in `src/lib/seo.ts`: `/code-of-conduct/internal`, `/venue-layout`, `/media-assets`, `/media-assets/post-builder` and `/style-guide`. A page can also return `noindex: true` from `load`, and add `nofollow: true` to ask search engines not to follow its links (the style guide does).
 
 ### Updating the site
 
@@ -79,6 +79,10 @@ The site is SvelteKit 3 and Svelte 5, styled with [Skeleton](https://www.skeleto
 | Schedule, speakers and sessions                | Set `sessionizeJsonApiUrl` in `src/lib/eventDetails.ts`; the schedule and speakers pages then fill in |
 | Team, sponsors, past events                    | `src/lib/content/*.ts`                                                                                |
 | Which links appear in the main nav             | `src/lib/navigation.ts`                                                                               |
+
+### Making an image for a social media post
+
+Use the post builder at `/media-assets/post-builder`: type the words, pick a size and colour, and download a PNG. `*asterisks*` around a line make it fill the width and `_underscores_` put words in the accent colour. It runs entirely in the browser. The backgrounds and sizes come from `src/lib/socialAssets.ts` (run `npm run generate:social-assets` after changing them), and the rules for fitting the words are in `src/lib/postText.ts`.
 
 ### How the site follows the milestones
 

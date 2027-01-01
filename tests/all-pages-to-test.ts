@@ -13,5 +13,6 @@ export const pagesToTest: [pageName: string, path: string][] = [
 	['Code of conduct', 'code-of-conduct'],
 	['Code of conduct (internal)', 'code-of-conduct/internal'],
 	['Privacy Policy', 'privacy-policy'],
+	['Post builder', 'media-assets/post-builder'],
 	['Style guide', 'style-guide']
 ];
