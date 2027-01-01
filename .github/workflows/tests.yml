@@ -19,6 +19,8 @@ jobs:
           node-version-file: '.node-version'
       - name: Install dependencies
         run: npm ci
+      - name: Check formatting and lint
+        run: npm run lint
       # The images enhanced-img makes from src/lib/assets/images. Without them the dev server's
       # first page takes minutes, as it encodes every image; after npm ci, which clears node_modules.
       - name: Restore generated images

@@ -73,8 +73,9 @@
 
 	<h3 class="h4">Anonymous report</h3>
 	<p>
-		You can make an anonymous report <a href={anonymousReportUrl} rel="noopener">using this form</a
-		>.
+		You can make an anonymous report <a href={anonymousReportUrl} rel="noopener">
+			using this form
+		</a>.
 	</p>
 	<p>
 		We can't follow up an anonymous report with you directly, but we will fully investigate it and
@@ -105,8 +106,8 @@
 	<p>
 		This anti-harassment policy is based on the example policy from the Geek Feminism wiki, created
 		by the Ada Initiative and other volunteers:
-		<a href="https://geekfeminism.fandom.com/wiki/Conference_anti-harassment" rel="noopener"
-			>Geek Feminism Conference Anti-Harassment Policy</a
-		>.
+		<a href="https://geekfeminism.fandom.com/wiki/Conference_anti-harassment" rel="noopener">
+			Geek Feminism Conference Anti-Harassment Policy
+		</a>.
 	</p>
 </Prose>

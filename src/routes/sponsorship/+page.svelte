@@ -128,12 +128,14 @@
 	{#if giveUrl}
 		<a
 			href={giveUrl}
-			class="btn preset-filled-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-			>Support {event.shortName}</a>
+			class="btn preset-filled-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+			Support {event.shortName}
+		</a>
 	{:else}
 		<!-- Shown until the Stripe payment link is set in eventDetails.ts. -->
-		<button type="button" class="btn preset-tonal" disabled
-			>Support {event.shortName}: coming soon</button>
+		<button type="button" class="btn preset-tonal" disabled>
+			Support {event.shortName}: coming soon
+		</button>
 	{/if}
 </section>
 
@@ -168,6 +170,8 @@
 		<button
 			type="button"
 			class="btn preset-filled-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-			onclick={copy}>Copy email</button>
+			onclick={copy}>
+			Copy email
+		</button>
 	</div>
 </section>

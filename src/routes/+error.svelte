@@ -14,6 +14,7 @@
 	</p>
 	<a
 		href="/"
-		class="btn preset-filled-primary-500 no-underline hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-		>Back to the farm</a>
+		class="btn preset-filled-primary-500 no-underline hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+		Back to the farm
+	</a>
 </div>

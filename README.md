@@ -55,7 +55,7 @@ If a visual test fails, look under the attachments in the report for a visual di
 
 ## Contributing
 
-Make sure to run the lint/format commands, and the Playwright tests! :)
+Make sure to run the lint/format commands, and the Playwright tests! :) Pull requests to `main` run `npm run lint` and the tests, and `npm run lint:fix:all` fixes most lint and formatting problems.
 
 ### Structure of the app
 

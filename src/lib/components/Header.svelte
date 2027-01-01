@@ -59,8 +59,8 @@
 				class="font-heading text-xl font-semibold tracking-tight max-[359px]:text-lg sm:text-2xl text-surface-950-50 group-hover:text-surface-50-950 group-focus-visible:text-surface-50-950">
 				{event.shortName}<span class="sr-only">{' '}</span><span
 					class="text-secondary-700-300 group-hover:text-inherit group-focus-visible:text-inherit">
-					{event.year}</span
-				><span class="sr-only"> home</span>
+					{event.year}
+				</span><span class="sr-only"> home</span>
 			</span>
 		</a>
 
@@ -101,8 +101,9 @@
 					onOpenChange={(details) => (menuOpen = details.open)}
 					positioning={{ placement: 'bottom-end' }}>
 					<Popover.Trigger
-						class="btn cursor-pointer preset-tonal max-[359px]:btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-						>Menu</Popover.Trigger>
+						class="btn cursor-pointer preset-tonal max-[359px]:btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+						Menu
+					</Popover.Trigger>
 					<Portal>
 						<Popover.Positioner class="z-50!">
 							<Popover.Content

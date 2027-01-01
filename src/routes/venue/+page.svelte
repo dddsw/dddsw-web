@@ -153,12 +153,15 @@
 			<a
 				href="https://www.google.com/maps/search/?api=1&query={encodeURIComponent(
 					`${event.venue.name}, ${event.venue.address}`
-				)}">Find it on Google Maps</a>
+				)}">
+				Find it on Google Maps
+			</a>
 		</p>
 		{#if event.venue.venuesUrl}
 			<p>
-				<a href={event.venue.venuesUrl}
-					>More about the building on the University of Bristol site</a>
+				<a href={event.venue.venuesUrl}>
+					More about the building on the University of Bristol site
+				</a>
 			</p>
 		{/if}
 		<Carousel
@@ -188,8 +191,9 @@
 									fetchpriority={index === 0 ? 'high' : 'auto'}
 									class="aspect-video w-full rounded-container object-cover" />
 								<figcaption class="mt-2 space-y-1 px-1">
-									<span class="block font-heading text-xl text-secondary-700-300"
-										>{photo.title}</span>
+									<span class="block font-heading text-xl text-secondary-700-300">
+										{photo.title}
+									</span>
 									<span class="block">{photo.text}</span>
 								</figcaption>
 							</figure>
@@ -282,8 +286,9 @@
 				<p><strong>Public car parks nearby:</strong></p>
 				<ul class="list-disc space-y-1 pl-6">
 					<li>
-						<a href="https://www.bristol.gov.uk/parking/temple-gate-long-stay-car-park"
-							>Temple Gate</a> (Bristol City Council), about 7 minutes' walk
+						<a href="https://www.bristol.gov.uk/parking/temple-gate-long-stay-car-park">
+							Temple Gate
+						</a> (Bristol City Council), about 7 minutes' walk
 					</li>
 					<li>
 						<a href="https://apcoa.co.uk/parking-in/bristol/bristol-temple-meads/">Temple Meads</a> (station
@@ -291,24 +296,26 @@
 					</li>
 					<li>
 						<a
-							href="https://www.bristol.gov.uk/residents/parking/where-to-park-in-bristol/portwall-lane-long-stay-car-park"
-							>Portwall Lane</a> (Bristol City Council), about 12 minutes' walk
+							href="https://www.bristol.gov.uk/residents/parking/where-to-park-in-bristol/portwall-lane-long-stay-car-park">
+							Portwall Lane
+						</a> (Bristol City Council), about 12 minutes' walk
 					</li>
 				</ul>
 				<p>
 					Bristol has a
 					<a
-						href="https://www.bristol.gov.uk/residents/streets-travel/bristols-caz/charges-and-vehicle-checker"
-						>Clean Air Zone</a
-					>, so check whether your vehicle will be charged.
+						href="https://www.bristol.gov.uk/residents/streets-travel/bristols-caz/charges-and-vehicle-checker">
+						Clean Air Zone
+					</a>, so check whether your vehicle will be charged.
 				</p>
 			</Tabs.Content>
 			<Tabs.Content value="Bus" class="mt-4">
 				<p>
 					The First Bus number 8 stops beside the campus. See the
 					<a
-						href="https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/timetables?service=8-BS&day=sa"
-						>number 8 Saturday timetable</a> on the First Bus website.
+						href="https://www.firstbus.co.uk/bristol-bath-and-west/plan-journey/timetables?service=8-BS&day=sa">
+						number 8 Saturday timetable
+					</a> on the First Bus website.
 				</p>
 			</Tabs.Content>
 			<Tabs.Content value="Ferry and bike" class="mt-4">
@@ -320,11 +327,14 @@
 		</Tabs>
 		<p class="text-sm">
 			Travel details are from the University of Bristol's <a
-				href="https://www.bristol.ac.uk/maps/how-to-get-here/">how to get here</a>
+				href="https://www.bristol.ac.uk/maps/how-to-get-here/">
+				how to get here
+			</a>
 			and
 			<a
-				href="https://www.bristol.ac.uk/maps/car-parking/temple-quarter-enterprise-campus/visitor-parking/"
-				>visitor parking</a> pages. Check them for timetables, prices and updates.
+				href="https://www.bristol.ac.uk/maps/car-parking/temple-quarter-enterprise-campus/visitor-parking/">
+				visitor parking
+			</a> pages. Check them for timetables, prices and updates.
 		</p>
 		<h2 class="h4">Accessibility</h2>
 		<p>The Sloane Robinson Building has been designed to be accessible and inclusive. It has:</p>
@@ -344,8 +354,9 @@
 		</ul>
 		<p class="text-sm">
 			Building details are from the University of Bristol's <a
-				href="https://www.bristol.ac.uk/study/temple-quarter-enterprise-campus/about-the-building"
-				>about the building</a> page.
+				href="https://www.bristol.ac.uk/study/temple-quarter-enterprise-campus/about-the-building">
+				about the building
+			</a> page.
 		</p>
 		<h2 class="h4">Food and drink</h2>
 		<p>

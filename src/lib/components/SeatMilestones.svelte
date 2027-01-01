@@ -96,8 +96,9 @@
 					{#if index < seatMilestonesReached}
 						<span class="mt-1 text-xs font-semibold sm:text-sm">{milestone.reached}</span>
 					{:else if index === 0}
-						<span class="mt-1 w-24 text-xs font-semibold sm:w-32 sm:text-sm"
-							>Minimum for the venue</span>
+						<span class="mt-1 w-24 text-xs font-semibold sm:w-32 sm:text-sm">
+							Minimum for the venue
+						</span>
 					{/if}
 				</li>
 			{/each}

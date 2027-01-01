@@ -98,7 +98,9 @@
 						<a
 							href="/past-events#{year}"
 							class="btn preset-outlined-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-							aria-label="{person.name}, {year} event">{year}</a>
+							aria-label="{person.name}, {year} event">
+							{year}
+						</a>
 					{/each}
 				</span>
 			</li>
