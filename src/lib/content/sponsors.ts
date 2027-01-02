@@ -119,7 +119,7 @@ export const seatMilestonesReached = 0;
  * `seatMilestonesReached` is 0, that is the minimum needed to run the event. Set it back to 0 when
  * raising `seatMilestonesReached`.
  */
-export const seatProgressToNext = 25;
+export const seatProgressToNext = 0;
 
 export const sponsorReasons = [
 	{
