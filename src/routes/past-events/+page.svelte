@@ -111,55 +111,67 @@
 		{#each pastEvents as e (e.year)}
 			<Tabs.Content value={String(e.year)} class="vt-tab-panel mt-8 space-y-10">
 				<header
-					class="space-y-6 card bg-surface-950 p-6 text-surface-50 md:p-10 dark:border dark:border-surface-700 dark:bg-surface-900">
-					<div class="flex flex-wrap items-center justify-between gap-6">
+					class="grid grid-cols-1 gap-6 card bg-surface-950 p-6 text-surface-50 md:p-10 lg:grid-cols-[1fr_20rem] lg:gap-10 dark:border dark:border-surface-700 dark:bg-surface-900">
+					<div class="space-y-4">
 						<div class="space-y-2">
-							<p class="font-heading text-6xl leading-none text-primary-400 md:text-8xl">
-								{e.year}
-							</p>
+							<div class="flex items-center justify-between gap-4 sm:justify-start sm:gap-8">
+								<p class="font-heading text-6xl leading-none text-primary-400 md:text-8xl">
+									{e.year}
+								</p>
+								{#if e.logo}
+									<!-- The box hugs the logo, so the padding is even all round. -->
+									<div
+										class="flex h-16 w-fit max-w-32 items-center justify-center overflow-hidden rounded-base bg-white p-1.5 md:h-24 md:max-w-56 md:rounded-container md:p-2">
+										<enhanced:img
+											src={picture(e.logo)}
+											alt="{e.title} logo"
+											class="h-full w-auto max-w-full object-contain" />
+									</div>
+								{:else}
+									<Cow class="h-11 w-auto text-primary-500 md:h-20" title="{e.title} logo" />
+								{/if}
+							</div>
 							<h3 class="h3">{e.title}</h3>
 						</div>
-						{#if e.logo}
-							<!-- The box hugs the logo, so the padding is even all round. -->
-							<div
-								class="flex h-28 w-fit max-w-56 items-center justify-center overflow-hidden rounded-container bg-white p-2">
-								<enhanced:img
-									src={picture(e.logo)}
-									alt="{e.title} logo"
-									class="h-full w-auto max-w-full object-contain" />
-							</div>
-						{:else}
-							<Cow class="h-24 w-auto text-primary-500" title="{e.title} logo" />
+						<p class="max-w-3xl text-lg">{e.summary}</p>
+						{#if e.note}
+							<p
+								class="max-w-3xl border-l-4 border-primary-400 pl-4 text-sm text-surface-300 italic">
+								{e.note}
+							</p>
 						{/if}
+						{#if e.url}<a href={e.url} rel="noopener">More about {e.title}</a>{/if}
 					</div>
-					<dl class="grid gap-6 sm:grid-cols-2">
+					<!-- Phones: when and website side by side, then where. Tablets: a row. Desktop: a column. -->
+					<dl
+						class="grid grid-cols-[1fr_auto] content-start gap-4 sm:grid-cols-[auto_1fr_auto] sm:gap-8 lg:grid-cols-1 lg:gap-4 lg:border-l lg:border-surface-700 lg:pl-10">
 						{#if e.date}
 							<div>
 								<dt class="text-sm font-semibold tracking-wide text-primary-400 uppercase">When</dt>
-								<dd class="text-lg">{formatDate(e.date)}</dd>
+								<dd>{formatDate(e.date)}</dd>
 							</div>
 						{/if}
 						{#if e.venue}
-							<div>
+							<div class="max-sm:order-last max-sm:col-span-2">
 								<dt class="text-sm font-semibold tracking-wide text-primary-400 uppercase">
 									Where
 								</dt>
-								<dd class="text-lg">{e.venue}</dd>
+								<dd class="text-balance">{e.venue}</dd>
+							</div>
+						{/if}
+						{#if e.archiveUrl}
+							<div>
+								<dt class="text-sm font-semibold tracking-wide text-primary-400 uppercase">
+									Website
+								</dt>
+								<dd>
+									<a href={e.archiveUrl} rel="noopener" class="underline">
+										Internet Archive<span class="sr-only"> copy of the {e.year} website</span>
+									</a>
+								</dd>
 							</div>
 						{/if}
 					</dl>
-					<p class="max-w-3xl text-lg">{e.summary}</p>
-					{#if e.note}
-						<p class="max-w-3xl border-l-4 border-primary-400 pl-4 text-sm text-surface-300 italic">
-							{e.note}
-						</p>
-					{/if}
-					{#if e.archiveUrl}
-						<a href={e.archiveUrl} rel="noopener" class="underline">
-							See the {e.year} website in the Internet Archive
-						</a>
-					{/if}
-					{#if e.url}<a href={e.url} rel="noopener">More about {e.title}</a>{/if}
 				</header>
 
 				{#if e.sponsors || e.committee}
@@ -174,13 +186,15 @@
 										<li>
 											{#if sponsor.url}
 												<a
-													class="btn preset-filled-primary-500 transition btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
+													class="btn preset-filled-primary-500 whitespace-normal transition btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
 													href={sponsor.url}
 													rel="noopener">
 													{sponsor.name}
 												</a>
 											{:else}
-												<span class="chip preset-outlined-surface-400-600">{sponsor.name}</span>
+												<span class="chip preset-outlined-surface-400-600 whitespace-normal">
+													{sponsor.name}
+												</span>
 											{/if}
 										</li>
 									{/each}
@@ -192,13 +206,11 @@
 								class="space-y-3 card preset-filled-surface-100-900 p-6"
 								aria-label="Committee">
 								<h4 class="h5">Committee</h4>
-								<ul class="space-y-1">
+								<ul class="flex flex-wrap gap-2">
 									{#each e.committee as member (member.name)}
-										<li>
-											<span class="font-semibold">{member.name}</span>
-											{#if member.role}<span class="text-surface-600-400">
-													· {member.role}
-												</span>{/if}
+										<!-- Some roles, like some sponsors, are long: let them wrap on narrow screens. -->
+										<li class="chip preset-outlined-surface-400-600 whitespace-normal">
+											{member.name}{#if member.role}&nbsp;· {member.role}{/if}
 										</li>
 									{/each}
 								</ul>
