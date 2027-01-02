@@ -114,8 +114,12 @@ export const seatMilestones = [
 	{ seats: 400, weight: 1, reached: 'Full house' }
 ];
 export const seatMilestonesReached = 0;
-/** How far along the line to the next milestone we are, from 0 to 100 (percent). */
-export const seatProgressToNext = 0;
+/**
+ * How far we are towards the next milestone, from 0 to 100 (percent). While
+ * `seatMilestonesReached` is 0, that is the minimum needed to run the event. Set it back to 0 when
+ * raising `seatMilestonesReached`.
+ */
+export const seatProgressToNext = 25;
 
 export const sponsorReasons = [
 	{

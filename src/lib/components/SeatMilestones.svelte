@@ -27,7 +27,9 @@
 	const securedSeats = (() => {
 		const before = seatMilestonesReached > 0 ? seatMilestones[seatMilestonesReached - 1].seats : 0;
 		const next = seatMilestones[seatMilestonesReached]?.seats ?? before;
-		return before + ((next - before) * Math.min(100, Math.max(0, seatProgressToNext))) / 100;
+		return Math.round(
+			before + ((next - before) * Math.min(100, Math.max(0, seatProgressToNext))) / 100
+		);
 	})();
 </script>
 
@@ -41,7 +43,7 @@
 	<div class="space-y-3 px-5 sm:px-6">
 		<div aria-hidden="true" class="relative h-8 text-xs font-semibold sm:h-9 sm:text-sm">
 			<p
-				class="absolute top-0 left-0 border-t-4 border-primary-500 pt-1"
+				class="absolute top-0 left-0 border-t-4 border-surface-600-400 pt-1"
 				style:width="{positions[0]}%">
 				Needed to run
 			</p>
@@ -66,7 +68,8 @@
 				class="absolute inset-y-0 w-1 -translate-x-1/2 bg-surface-50-950"
 				style:left="{positions[0]}%">
 			</div>
-			<!-- Where we are now: a knob on the bar, with a label on whichever side has room. -->
+			<!-- Where we are now: a knob on the bar, with a label on whichever side has room. Off the fill, the
+			     label has the track's colour behind it, as it can reach the divider on small screens. -->
 			<span
 				aria-hidden="true"
 				class="forced-fill absolute top-1/2 size-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-600 shadow-md"
@@ -75,7 +78,7 @@
 				aria-hidden="true"
 				class="absolute top-1/2 -translate-y-1/2 text-xs font-semibold whitespace-nowrap sm:text-sm {onFill
 					? 'forced-on-fill text-right text-surface-950'
-					: 'text-surface-950-50'}"
+					: 'bg-surface-300-700 text-surface-950-50'}"
 				style:left={onFill ? undefined : `calc(max(${securedPosition}%, 1.375rem) + 2rem)`}
 				style:right={onFill ? `calc(${100 - securedPosition}% + 2rem)` : undefined}>
 				We're here
