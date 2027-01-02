@@ -49,11 +49,13 @@ Each test run starts its own dev server on a free port, so it never reuses a dev
 
 The tests generate page previews in different device sizes and test to ensure that they haven't changed. The screenshots are saved under `tests\__screenshots__`. and can be regenerated with `npm run test:update-screenshots`.
 
+The tests run as if it were 14 November 2026, before any milestone opens, so they don't break as dates pass. `playwright.config.ts` sets this with `VITE_MILESTONES_NOW`, which only the dev server reads.
+
 If a visual test fails, look under the attachments in the report for a visual diff.
 
 ## Contributing
 
-Make sure to run the lint/format commands, and the Playwright tests! :)
+Make sure to run the lint/format commands, and the Playwright tests! :) Pull requests to `main` run `npm run lint` and the tests, and `npm run lint:fix:all` fixes most lint and formatting problems.
 
 ### Structure of the app
 
@@ -65,6 +67,8 @@ The site is SvelteKit 3 and Svelte 5, styled with [Skeleton](https://www.skeleto
 - Content lives under `src/lib/content`: the team, principles, sponsors and past events.
 - Brand colours and fonts live in `src/dddsw-theme.css` (primary 500 is `#ff9930`; text on orange is charcoal for contrast). Global styles are in `src/app.css`.
 - Light and dark mode are toggled with a `dark` class on `<html>`, set by the toggle in the header and remembered in the browser.
+- The **style guide** at `/style-guide` (`src/routes/style-guide`) shows one of every building block (colours, text, links, buttons, tabs, cards, dialogs, toasts and the brand pieces), with the classes to copy. A badge shows which colour mode the page is in, and each light/dark colour pair shows the shade it is using in that mode; flip the header switch to check the other. Use it and as the reference when building pages.
+- Some pages are public but **unlisted**: kept out of the nav, the sitemap and search results (`noindex`). They are listed in `unlistedRoutes` in `src/lib/seo.ts`: `/code-of-conduct/internal`, `/venue-layout`, `/media-assets`, `/media-assets/post-builder` and `/style-guide`. A page can also return `noindex: true` from `load`, and add `nofollow: true` to ask search engines not to follow its links (the style guide does).
 
 ### Updating the site
 
@@ -75,6 +79,10 @@ The site is SvelteKit 3 and Svelte 5, styled with [Skeleton](https://www.skeleto
 | Schedule, speakers and sessions                | Set `sessionizeJsonApiUrl` in `src/lib/eventDetails.ts`; the schedule and speakers pages then fill in |
 | Team, sponsors, past events                    | `src/lib/content/*.ts`                                                                                |
 | Which links appear in the main nav             | `src/lib/navigation.ts`                                                                               |
+
+### Making an image for a social media post
+
+Use the post builder at `/media-assets/post-builder`: type the words, pick a size and colour, and download a PNG. `*asterisks*` around a line make it fill the width and `_underscores_` put words in the accent colour. It runs entirely in the browser. The backgrounds and sizes come from `src/lib/socialAssets.ts` (run `npm run generate:social-assets` after changing them), and the rules for fitting the words are in `src/lib/postText.ts`.
 
 ### How the site follows the milestones
 
@@ -124,7 +132,7 @@ Add one of these to the end of any address to view things that are hidden or clo
 - A preview is remembered for the rest of the browser tab, so you can click around.
 - A previewed featured button has a dashed outline, so it is never mistaken for the real thing.
 - If several featured values are given, the first one wins.
-- A preview only changes what is linked. To see a page's open state, change its milestone in `src/lib/milestones.ts`.
+- A preview only changes what is linked. To see a page's open state, change its milestone in `src/lib/milestones.ts`, or start the dev server with `VITE_MILESTONES_NOW` set to an ISO date-time such as `2027-02-14T12:00:00Z`.
 
 ### Page layout
 
@@ -162,9 +170,13 @@ Keep every button, tab and toggle consistent:
 
 The idea: orange is the resting "action" colour, and hovering flips to the high-contrast navy (white in dark mode). A new button picks the row above that matches its resting style.
 
+Every one of these is shown on the [style guide](#structure-of-the-app) (`/style-guide`). When you add or change a pattern, update the style guide in the same change, so it stays the reference.
+
 ### Tests
 
-When adding a new page, add the name and route to `tests\all-pages-to-test.ts` to enable automated accessibility and visual comparison tests.
+When adding a new page, add the name and route to `tests\all-pages-to-test.ts` to enable automated accessibility and visual comparison tests. Every page route must also be listed in `src/lib/seo.ts` (in the listed pages, or in `unlistedRoutes` if it shouldn't be in search results); `seo.test.ts` fails otherwise.
+
+The style guide is in the accessibility and visual comparison tests too, so a change to shared styles shows up in its screenshot as well as on the pages that use them.
 
 If adding or changing a link in the nav, ensure it is add/changed in `tests\navigation.spec.ts`.
 

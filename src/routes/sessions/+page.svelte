@@ -54,9 +54,9 @@
 	{#if sessions}
 		{#if showAllProposedSessions && get(Milestone.OpenSessionVoting)?.hasHappened && get(Milestone.CloseSessionVoting)?.hasNotHappened}
 			<p class="card tint-orange p-4">
-				Voting is open now, take a look and <a href={votingUrl} target="_blank" rel="noopener"
-					>vote for your favourites</a
-				>. Voting will close on {get(Milestone.CloseSessionVoting)!.formattedDate}.
+				Voting is open now, take a look and <a href={votingUrl} target="_blank" rel="noopener">
+					vote for your favourites
+				</a>. Voting will close on {get(Milestone.CloseSessionVoting)!.formattedDate}.
 			</p>
 		{/if}
 		<p>The sessions below are presented in alphabetical order of the session title.</p>
@@ -68,7 +68,9 @@
 							<button
 								type="button"
 								class="btn cursor-pointer preset-tonal-primary hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-								onclick={() => showSpeakerInfo(speaker.id)}>{speaker.name}</button>
+								onclick={() => showSpeakerInfo(speaker.id)}>
+								{speaker.name}
+							</button>
 						{/each}
 					</p>
 					<h3 class="h4">{session.title}</h3>
@@ -101,8 +103,9 @@
 					<Dialog.Description class="whitespace-pre-wrap">{modalSpeaker.bio}</Dialog.Description>
 				{/if}
 				<Dialog.CloseTrigger
-					class="btn cursor-pointer preset-filled-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-					>Close</Dialog.CloseTrigger>
+					class="btn cursor-pointer preset-filled-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+					Close
+				</Dialog.CloseTrigger>
 			</Dialog.Content>
 		</Dialog.Positioner>
 	</Portal>

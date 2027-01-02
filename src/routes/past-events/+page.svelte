@@ -182,8 +182,9 @@
 						</p>
 					{/if}
 					{#if e.archiveUrl}
-						<a href={e.archiveUrl} rel="noopener" class="underline"
-							>See the {e.year} website in the Internet Archive</a>
+						<a href={e.archiveUrl} rel="noopener" class="underline">
+							See the {e.year} website in the Internet Archive
+						</a>
 					{/if}
 					{#if e.url}<a href={e.url} rel="noopener">More about {e.title}</a>{/if}
 				</header>
@@ -202,7 +203,9 @@
 												<a
 													class="btn preset-filled-primary-500 transition btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
 													href={sponsor.url}
-													rel="noopener">{sponsor.name}</a>
+													rel="noopener">
+													{sponsor.name}
+												</a>
 											{:else}
 												<span class="chip preset-outlined-surface-400-600">{sponsor.name}</span>
 											{/if}
@@ -221,8 +224,8 @@
 										<li>
 											<span class="font-semibold">{member.name}</span>
 											{#if member.role}<span class="text-surface-600-400">
-													· {member.role}</span
-												>{/if}
+													· {member.role}
+												</span>{/if}
 										</li>
 									{/each}
 								</ul>
@@ -280,7 +283,9 @@
 														{:else}
 															<span
 																class="flex size-10 shrink-0 items-center justify-center rounded-full preset-tonal-primary text-xs font-semibold"
-																aria-hidden="true">{initials(speaker.name)}</span>
+																aria-hidden="true">
+																{initials(speaker.name)}
+															</span>
 														{/if}
 														<div class="min-w-0">
 															<p class="text-sm font-semibold text-secondary-700-300">
@@ -298,15 +303,18 @@
 												{/each}
 											</ul>
 										{:else}
-											<span class="text-sm font-semibold text-secondary-700-300"
-												>{talk.speaker}</span>
+											<span class="text-sm font-semibold text-secondary-700-300">
+												{talk.speaker}
+											</span>
 										{/if}
 										{#if talk.description}
 											<button
 												type="button"
 												class="btn shrink-0 cursor-pointer preset-tonal-primary btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
 												aria-label="More info about {talk.title}"
-												onclick={() => showTalk(talk, e.year)}>More info</button>
+												onclick={() => showTalk(talk, e.year)}>
+												More info
+											</button>
 										{/if}
 									</div>
 								</li>

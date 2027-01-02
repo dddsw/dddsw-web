@@ -65,6 +65,8 @@
 		<a
 			href="https://geekfeminism.fandom.com/wiki/Conference_anti-harassment"
 			target="_blank"
-			rel="noopener">Geek Feminism Conference Anti-Harassment Policy</a>
+			rel="noopener">
+			Geek Feminism Conference Anti-Harassment Policy
+		</a>
 	</p>
 </Prose>

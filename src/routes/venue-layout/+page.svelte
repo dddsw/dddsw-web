@@ -126,19 +126,27 @@
 			<button
 				id="track-1-button"
 				class="track-button"
-				onclick={() => toggleRoomByName('The Junction')}>Track 1</button>
+				onclick={() => toggleRoomByName('The Junction')}>
+				Track 1
+			</button>
 			<button
 				id="track-2-button"
 				class="track-button"
-				onclick={() => toggleRoomByName("Brunel's Boardroom")}>Track 2</button>
+				onclick={() => toggleRoomByName("Brunel's Boardroom")}>
+				Track 2
+			</button>
 			<button
 				id="track-3-button"
 				class="track-button"
-				onclick={() => toggleRoomByName("Brunel's Breakout room")}>Track 3</button>
+				onclick={() => toggleRoomByName("Brunel's Breakout room")}>
+				Track 3
+			</button>
 			<button
 				id="track-4-button"
 				class="track-button"
-				onclick={() => toggleRoomByName('The Clock tower')}>Track 4</button>
+				onclick={() => toggleRoomByName('The Clock tower')}>
+				Track 4
+			</button>
 		</div>
 	</div>
 </div>

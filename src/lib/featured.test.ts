@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { Milestone } from './milestones';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { get, Milestone } from './milestones';
 import { currentFeatured, featured, parsePreviewState, resolveFeatured } from './featured';
 
 /** A `hasHappened` where only the given milestones have happened. */
@@ -45,8 +45,19 @@ describe('currentFeatured', () => {
 			currentFeatured(happened(OpenCallForSpeakers, OpenSessionVoting, AnnounceSchedule))
 		).toBe(featured.tickets);
 	});
-	it('uses the real milestones by default', () => {
-		expect(currentFeatured()).toBeNull();
+	describe('by default', () => {
+		afterEach(() => {
+			vi.useRealTimers();
+		});
+
+		it('uses the real milestones and the current time', () => {
+			const opens = new Date(`${get(OpenCallForSpeakers).isoDate}T00:00:00Z`).getTime();
+			vi.useFakeTimers();
+			vi.setSystemTime(opens - 1);
+			expect(currentFeatured()).toBeNull();
+			vi.setSystemTime(opens + 1);
+			expect(currentFeatured()).toBe(featured.cfp);
+		});
 	});
 });
 

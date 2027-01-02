@@ -10,8 +10,9 @@
 		<h2 class="h3">Free tickets are available</h2>
 		<a
 			href={links.tickets}
-			class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-			>Get your free ticket</a>
+			class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+			Get your free ticket
+		</a>
 	</div>
 {:else}
 	<ComingSoon title="Tickets aren't available yet" withTimeline>

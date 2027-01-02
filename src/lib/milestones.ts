@@ -18,7 +18,11 @@ export enum Milestone {
 	ConkedOut
 }
 
-const dateFormatter = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' });
+/** UK time, so a milestone at 23:59 shows its own day wherever the visitor is. */
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+	dateStyle: 'long',
+	timeZone: 'Europe/London'
+});
 
 const weekdayFormatter = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' });
 const monthYearFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -34,13 +38,23 @@ function ordinal(day: number): string {
 
 const MS_PER_DAY = 86_400_000;
 
+/**
+ * The time milestones are judged against. The dev server can pin it with `VITE_MILESTONES_NOW` (an
+ * ISO date-time), which the Playwright tests do so that they don't change as milestones pass.
+ * Ignored in builds. `env` is optional because vite.config.ts can load this file in plain Node.
+ */
+function currentTime(): Date {
+	const pinned = import.meta.env?.DEV ? import.meta.env.VITE_MILESTONES_NOW : undefined;
+	return pinned ? new Date(pinned) : new Date();
+}
+
 export class MilestoneDetails {
 	private status: Status;
 	private targetDate?: Date;
 
 	get hasHappened(): boolean {
 		if (this.status === Status.JustYouWait)
-			return this.targetDate!.getTime() < new Date().getTime();
+			return this.targetDate!.getTime() < currentTime().getTime();
 		return this.status === Status.Done;
 	}
 
@@ -70,12 +84,13 @@ export class MilestoneDetails {
 	constructor(status: Status, date?: string) {
 		this.status = status;
 		if (date) {
-			this.targetDate = new Date(`${date}T00:00:00Z`);
+			// A bare YYYY-MM-DD means the start of that day (UTC); a full ISO date-time is used as given.
+			this.targetDate = new Date(date.includes('T') ? date : `${date}T00:00:00Z`);
 		}
 	}
 
 	/** Whole days from `now` until the date (UTC midnight); negative once passed, undefined with no date. */
-	daysUntil(now: Date = new Date()): number | undefined {
+	daysUntil(now: Date = currentTime()): number | undefined {
 		if (!this.targetDate) return undefined;
 		const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
 		return Math.round((this.targetDate.getTime() - today) / MS_PER_DAY);
@@ -84,7 +99,7 @@ export class MilestoneDetails {
 	willBeHappeningSoon(): boolean {
 		if (!this.targetDate || this.hasHappened) return false;
 
-		const now = new Date();
+		const now = currentTime();
 		const oneMonthFromNowTimestamp = now.setMonth(now.getMonth() + 1);
 
 		return this.targetDate.getTime() < oneMonthFromNowTimestamp;
@@ -106,7 +121,7 @@ export const hasHappened: HasHappened = (milestone) => get(milestone).hasHappene
  */
 export function daysUntil(
 	milestone: Milestone,
-	now: Date = new Date(),
+	now: Date = currentTime(),
 	lookup: (milestone: Milestone) => MilestoneDetails = get
 ): number | undefined {
 	return lookup(milestone).daysUntil(now);
@@ -137,11 +152,19 @@ export const votingStatus = (happened: HasHappened = hasHappened): OpenStatus =>
 const milestones: Record<Milestone, MilestoneDetails> = {
 	[Milestone.StartPlanning]: new MilestoneDetails(Status.Done),
 	[Milestone.SetADate]: new MilestoneDetails(Status.Done),
-	[Milestone.OpenCallForSpeakers]: new MilestoneDetails(Status.NotYet),
-	[Milestone.CloseCallForSpeakers]: new MilestoneDetails(Status.NotYet),
-	[Milestone.OpenSessionVoting]: new MilestoneDetails(Status.NotYet),
-	[Milestone.CloseSessionVoting]: new MilestoneDetails(Status.NotYet),
-	[Milestone.AnnounceScheduleAndOpenTicketRegistration]: new MilestoneDetails(Status.NotYet),
+	[Milestone.OpenCallForSpeakers]: new MilestoneDetails(Status.JustYouWait, '2027-01-01'),
+	// 23:59 UK time (GMT in January).
+	[Milestone.CloseCallForSpeakers]: new MilestoneDetails(
+		Status.JustYouWait,
+		'2027-01-31T23:59:00Z'
+	),
+	// Voting and the schedule open 10, 8 and 5 weeks before the event.
+	[Milestone.OpenSessionVoting]: new MilestoneDetails(Status.JustYouWait, '2027-02-13'),
+	[Milestone.CloseSessionVoting]: new MilestoneDetails(Status.JustYouWait, '2027-02-27'),
+	[Milestone.AnnounceScheduleAndOpenTicketRegistration]: new MilestoneDetails(
+		Status.JustYouWait,
+		'2027-03-20'
+	),
 	[Milestone.SoldOut]: new MilestoneDetails(Status.NotYet),
 	[Milestone.FoundMoreTickets]: new MilestoneDetails(Status.NotYet),
 	[Milestone.TheActualEventDay]: new MilestoneDetails(Status.JustYouWait, '2027-04-24'),

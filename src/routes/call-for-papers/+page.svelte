@@ -38,8 +38,9 @@
 		<p>Submissions are handled through Sessionize.</p>
 		<a
 			href={links.callForPapers}
-			class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-			>Go to Sessionize</a>
+			class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+			Go to Sessionize
+		</a>
 	{:else if status === 'closed'}
 		<h2 class="h3">The call for papers has closed</h2>
 		<p>
