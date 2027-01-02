@@ -45,6 +45,8 @@ export interface PastEvent {
 	archiveUrl?: string;
 	/** The event's logo, relative to src/lib/assets/images. When missing, the page shows our cow as a placeholder. */
 	logo?: string;
+	/** The logo has its own background, so it isn't put on a white one. */
+	logoHasBackground?: boolean;
 	sponsors?: Sponsor[];
 	committee?: CommitteeMember[];
 	/** Speakers with a short bio, for years where we don't have talk titles. */
@@ -86,6 +88,8 @@ const events: Omit<PastEvent, 'talks'>[] = [
 		year: 2026,
 		title: 'DDD South West 2026',
 		archiveUrl: 'https://web.archive.org/web/20260828223637/https://dddsouthwest.com/',
+		logo: 'past-logos/2026.webp',
+		logoHasBackground: true,
 		sponsors: [
 			{ name: 'Seccl', url: 'https://seccl.tech/' },
 			{ name: 'Rock Solid Knowledge', url: 'https://www.rocksolidknowledge.com/' },
@@ -113,6 +117,8 @@ const events: Omit<PastEvent, 'talks'>[] = [
 		year: 2025,
 		title: 'DDD South West 2025',
 		archiveUrl: 'https://web.archive.org/web/20251014092017/https://dddsouthwest.com/',
+		logo: 'past-logos/2025.webp',
+		logoHasBackground: true,
 		sponsors: [
 			{ name: 'Flagstone', url: 'https://www.flagstoneim.com/' },
 			{ name: 'Howdens', url: 'https://www.howdengroup.com/uk-en' },
@@ -139,6 +145,8 @@ const events: Omit<PastEvent, 'talks'>[] = [
 		year: 2024,
 		title: 'DDD South West 2024',
 		archiveUrl: 'https://web.archive.org/web/20241006092157/https://dddsouthwest.com/',
+		logo: 'past-logos/2024.webp',
+		logoHasBackground: true,
 		photos: [
 			{
 				src: 'past/2024-1.jpg',
@@ -201,6 +209,8 @@ const events: Omit<PastEvent, 'talks'>[] = [
 		year: 2023,
 		title: 'DDD South West 2023',
 		archiveUrl: 'https://web.archive.org/web/20231129110122/https://dddsouthwest.com/',
+		logo: 'past-logos/2023.webp',
+		logoHasBackground: true,
 		sponsors: [
 			{ name: 'ALD Automotive', url: 'https://www.aldautomotive.com/' },
 			{ name: 'Avanade', url: 'https://www.avanade.com/en-gb' },

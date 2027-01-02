@@ -121,7 +121,11 @@
 								{#if e.logo}
 									<!-- The box hugs the logo, so the padding is even all round. -->
 									<div
-										class="flex h-16 w-fit max-w-32 items-center justify-center overflow-hidden rounded-base bg-white p-1.5 md:h-24 md:max-w-56 md:rounded-container md:p-2">
+										class={[
+											'flex h-16 w-fit max-w-32 items-center justify-center md:h-24 md:max-w-56',
+											!e.logoHasBackground &&
+												'overflow-hidden rounded-base bg-white p-1.5 md:rounded-container md:p-2'
+										]}>
 										<enhanced:img
 											src={picture(e.logo)}
 											alt="{e.title} logo"
