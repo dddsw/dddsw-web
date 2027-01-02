@@ -96,6 +96,20 @@ export class MilestoneDetails {
 		return Math.round((this.targetDate.getTime() - today) / MS_PER_DAY);
 	}
 
+	/**
+	 * How far we are from this milestone to `next`, from 0 to 1, in proportion to the time between
+	 * their dates. Status wins over dates: 0 until this one has happened, and 1 once `next` has.
+	 * Also 0 when either has no date, as there is nothing to measure.
+	 */
+	progressTo(next: MilestoneDetails, now: Date = currentTime()): number {
+		if (next.hasHappened) return 1;
+		if (this.hasNotHappened || !this.targetDate || !next.targetDate) return 0;
+		const start = this.targetDate.getTime();
+		const length = next.targetDate.getTime() - start;
+		if (length <= 0) return 0;
+		return Math.min(1, Math.max(0, (now.getTime() - start) / length));
+	}
+
 	willBeHappeningSoon(): boolean {
 		if (!this.targetDate || this.hasHappened) return false;
 

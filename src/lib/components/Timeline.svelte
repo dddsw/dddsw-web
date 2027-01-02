@@ -16,10 +16,15 @@
 		{ label: 'Day of the event!', milestone: Milestone.TheActualEventDay }
 	];
 
-	const timeline = timelineMilestones.map(({ label, milestone }) => ({
+	const timeline = timelineMilestones.map(({ label, milestone }, index) => ({
 		label,
 		date: get(milestone).formattedDate,
-		done: hasHappened(milestone)
+		done: hasHappened(milestone),
+		/** How much of the line down to the next milestone is filled, as a percentage. */
+		progress:
+			index < timelineMilestones.length - 1
+				? get(milestone).progressTo(get(timelineMilestones[index + 1].milestone)) * 100
+				: 0
 	}));
 </script>
 
@@ -29,13 +34,13 @@
 	<ol>
 		{#each timeline as item, index (item.label)}
 			<li class="relative flex gap-4 pb-6 last:pb-0">
-				<!-- Connector line down to the next milestone -->
+				<!-- Connector line down to the next milestone, filled by how much of the time has passed -->
 				{#if index < timeline.length - 1}
 					<span
 						aria-hidden="true"
-						class="absolute top-7 bottom-0 left-3 w-0.5 -translate-x-1/2 {item.done
-							? 'preset-filled-brand'
-							: 'bg-surface-200-800'}"></span>
+						class="absolute top-7 bottom-0 left-3 w-0.5 -translate-x-1/2 bg-surface-200-800">
+						<span class="block w-full preset-filled-brand" style:height="{item.progress}%"></span>
+					</span>
 				{/if}
 				<span
 					aria-hidden="true"

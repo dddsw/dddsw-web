@@ -223,6 +223,41 @@ describe('MilestoneDetails', () => {
 	});
 });
 
+describe('progressTo', () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	const opens = new MilestoneDetails(Status.JustYouWait, '2027-01-01');
+	const closes = new MilestoneDetails(Status.JustYouWait, '2027-01-11');
+
+	it.each([
+		['before the first', '2026-12-25T00:00:00Z', 0],
+		['a day in', '2027-01-02T00:00:00Z', 0.1],
+		['halfway', '2027-01-06T00:00:00Z', 0.5],
+		['after the next', '2027-01-12T00:00:00Z', 1]
+	])('is in proportion to the time between the dates: %s', (_, now, expected) => {
+		vi.setSystemTime(new Date(now));
+		expect(opens.progressTo(closes)).toBeCloseTo(expected);
+	});
+	it('is 0 when either date is missing', () => {
+		vi.setSystemTime(new Date('2027-01-06T00:00:00Z'));
+		expect(new MilestoneDetails(Status.Done).progressTo(closes)).toBe(0);
+		expect(opens.progressTo(new MilestoneDetails(Status.NotYet))).toBe(0);
+	});
+	it('is 1 once the next has been marked as done, whatever the dates', () => {
+		vi.setSystemTime(new Date('2027-01-06T00:00:00Z'));
+		expect(opens.progressTo(new MilestoneDetails(Status.Done))).toBe(1);
+	});
+	it('is 0 when the first was marked as done before its date', () => {
+		vi.setSystemTime(new Date('2026-12-25T00:00:00Z'));
+		expect(new MilestoneDetails(Status.Done, '2027-01-01').progressTo(closes)).toBe(0);
+	});
+});
+
 describe('windowStatus', () => {
 	const happened =
 		(...done: Milestone[]) =>
