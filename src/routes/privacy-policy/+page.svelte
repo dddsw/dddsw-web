@@ -83,9 +83,9 @@
 		use cookies or store anything in your browser, does not track you across other websites, and
 		does not store your IP address. We only see totals, such as page views, referring websites,
 		browsers, screen sizes and countries. You can read
-		<a href="https://www.goatcounter.com/help/privacy" rel="noopener"
-			>GoatCounter's privacy policy</a
-		>. Our lawful basis for this is our legitimate interest in understanding how our website is
+		<a href="https://www.goatcounter.com/help/privacy" rel="noopener">
+			GoatCounter's privacy policy
+		</a>. Our lawful basis for this is our legitimate interest in understanding how our website is
 		used.
 	</p>
 	<p>

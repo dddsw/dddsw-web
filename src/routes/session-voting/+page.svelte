@@ -22,7 +22,9 @@
 			<a
 				href={links.voting}
 				class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-				rel="noopener">Go to the voting form</a>
+				rel="noopener">
+				Go to the voting form
+			</a>
 		{:else}
 			<p>The voting link hasn't been added yet.</p>
 		{/if}

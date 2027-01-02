@@ -69,8 +69,9 @@
 			<h1 class="h1 leading-[1.05] md:text-7xl">
 				Developer!<br />Developer!<br />Developer!
 				<span
-					class="block text-surface-50 [-webkit-text-stroke:0.03em_var(--color-surface-950)] [paint-order:stroke_fill] [text-shadow:0_3px_0_var(--color-surface-950)]"
-					>South West</span>
+					class="block text-surface-50 [-webkit-text-stroke:0.03em_var(--color-surface-950)] [paint-order:stroke_fill] [text-shadow:0_3px_0_var(--color-surface-950)]">
+					South West
+				</span>
 			</h1>
 			<p class="max-w-xl text-xl">
 				{event.tagline}. Talks, hallway chats and a day out with your herd.
@@ -79,8 +80,9 @@
 				{#if ticketsOpen}
 					<a
 						href="/tickets"
-						class="btn preset-filled-surface-950-50 no-underline btn-lg hover:preset-filled-surface-50-950 focus-visible:preset-filled-surface-50-950"
-						>Get your free ticket</a>
+						class="btn preset-filled-surface-950-50 no-underline btn-lg hover:preset-filled-surface-50-950 focus-visible:preset-filled-surface-50-950">
+						Get your free ticket
+					</a>
 				{/if}
 				<!-- Solid when it is the only button; outlined beside the ticket button, so the two never look alike. -->
 				<a
@@ -88,7 +90,9 @@
 					class={[
 						'btn no-underline btn-lg hover:preset-filled-surface-50-950 focus-visible:preset-filled-surface-50-950',
 						ticketsOpen ? 'preset-outlined-surface-950-50' : 'preset-filled-surface-950-50'
-					]}>Convince your boss to sponsor us</a>
+					]}>
+					Convince your boss to sponsor us
+				</a>
 			</div>
 		</div>
 		<div class="mx-auto flex w-full max-w-md flex-col">
