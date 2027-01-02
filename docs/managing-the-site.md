@@ -42,7 +42,7 @@ Each stage starts when its milestone happens. Pages not listed here (venue, abou
 | **Event day** (`TheActualEventDay`)                                                | none             | + Pocket DDD                                                | "Today is the day", countdown says "Today!"                                       |
 | **After the event** (`ConkedOut`, the day after)                                   | none             | − Pocket DDD                                                | "See you in <next year>", countdown says "See you next year"                      |
 
-On every stage, the timeline on the home page ticks off what's done and shows the dates of what's coming.
+On every stage, the timeline on the home page ticks off what's done and shows the dates of what's coming. Between two dated milestones, the timeline's line fills in proportion to the time passed.
 
 The pages behind the header buttons are always reachable (from the footer and by address) and explain their own state:
 
