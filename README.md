@@ -78,6 +78,7 @@ The site is SvelteKit 3 and Svelte 5, styled with [Skeleton](https://www.skeleto
 | Dates and what has happened so far             | `src/lib/milestones.ts`                                                                               |
 | Schedule, speakers and sessions                | Set `sessionizeJsonApiUrl` in `src/lib/eventDetails.ts`; the schedule and speakers pages then fill in |
 | Team, sponsors, past events                    | `src/lib/content/*.ts`                                                                                |
+| Sponsorship progress bar                       | `seatMilestonesReached` and `seatProgressToNext` in `src/lib/content/sponsors.ts`                     |
 | Which links appear in the main nav             | `src/lib/navigation.ts`                                                                               |
 
 ### Making an image for a social media post
@@ -88,7 +89,7 @@ Use the post builder at `/media-assets/post-builder`: type the words, pick a siz
 
 Everything time-sensitive is driven by `src/lib/milestones.ts`. Marking a milestone as done, or giving it a date that has passed, changes the site:
 
-- The home page "latest update" message (`src/lib/latestUpdate.ts`) and the timeline update.
+- The home page "latest update" message (`src/lib/latestUpdate.ts`) and the timeline update. Between two dated milestones, the timeline's line fills in proportion to the time passed.
 - The **Schedule** and **Speakers** links appear in the nav once the schedule is announced.
 - A **featured button** appears in the header while tickets, session voting or the call for papers is open.
 
