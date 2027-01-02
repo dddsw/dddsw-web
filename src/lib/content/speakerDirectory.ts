@@ -5,8 +5,8 @@ import aliases from './past/aliases.json';
 export interface DirectoryTalk {
 	year: number;
 	title: string;
-	/** Where the talk is on the past events page: its details where we have them, or its year. */
-	href: string;
+	/** The talk's details on the past events page. Missing when we have no details to show. */
+	href?: string;
 	/** What the speaker did at the time, when it's not what they do now (their `tagline`). */
 	taglineThen?: string;
 }
@@ -70,10 +70,7 @@ export function buildDirectory(
 	const byId = new Map<string, DirectorySpeaker & { names: string[] }>();
 	for (const event of events) {
 		for (const talk of event.talks ?? []) {
-			const slug = talkSlug(talk.title);
-			const href = talk.description
-				? `/past-events#${event.year}/${slug}`
-				: `/past-events#${event.year}`;
+			const href = talk.description && `/past-events#${event.year}/${talkSlug(talk.title)}`;
 			for (const { id, name } of talkSpeakers(talk)) {
 				let speaker = byId.get(id);
 				if (!speaker) {
@@ -93,7 +90,7 @@ export function buildDirectory(
 				speaker.talks.push({
 					year: event.year,
 					title: talk.title,
-					href,
+					...(href ? { href } : {}),
 					...(taglineThen && taglineThen !== speaker.tagline ? { taglineThen } : {})
 				});
 			}

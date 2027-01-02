@@ -6,6 +6,7 @@
 // <source> is a Sessionize "accepted sessions" export (.xlsx), or the event's Sessionize API id or
 // URL (https://sessionize.com/api/v2/<id>). See docs/importing-past-years.md.
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as prettier from 'prettier';
 import type { Talk } from '../src/lib/content/pastEvents.ts';
@@ -39,7 +40,7 @@ if (!Number.isInteger(year) || year < 2000 || !source) {
 
 async function readSource(): Promise<ImportedTalk[]> {
 	if (/\.xlsx$/i.test(source)) {
-		const named = /\b(20\d\d)\b/.exec(source.split('/').at(-1) ?? '')?.[1];
+		const named = /\b(20\d\d)\b/.exec(basename(source))?.[1];
 		if (named && Number(named) !== year) {
 			throw new Error(`${source} looks like ${named}'s export, not ${year}'s`);
 		}

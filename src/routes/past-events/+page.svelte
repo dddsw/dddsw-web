@@ -3,7 +3,6 @@
 	import { tabTransition, talkTransition } from '#lib/viewTransitions.ts';
 	import { replaceState } from '$app/navigation';
 	import { Dialog, Portal, Tabs } from '@skeletonlabs/skeleton-svelte';
-	import * as link from '@fortawesome/free-solid-svg-icons/faLink';
 	import * as xmark from '@fortawesome/free-solid-svg-icons/faXmark';
 	import Cow from '#lib/components/Cow.svelte';
 	import { pastEvents, talkSlug, type Talk } from '#lib/content/pastEvents.ts';
@@ -16,7 +15,6 @@
 		talkSpeakers
 	} from '#lib/content/speakerDirectory.ts';
 	import { picture } from '#lib/images.ts';
-	import { toaster } from '#lib/toaster.ts';
 
 	let year = $state(String(pastEvents[0].year));
 
@@ -73,20 +71,6 @@
 		replaceState(`#${year}`, {});
 	}
 
-	/** Copies the deep link to a talk, e.g. https://…/past-events#2025/advanced-debugging. */
-	async function copyTalkLink(talk: Talk, talkYear: number) {
-		const url = new URL(`#${talkYear}/${talkSlug(talk.title)}`, window.location.href);
-		try {
-			await navigator.clipboard.writeText(url.href);
-			toaster.success({
-				title: 'Copied',
-				description: 'The link to this talk is on your clipboard.'
-			});
-		} catch {
-			toaster.error({ title: "Couldn't copy", description: 'Copy the link from the address bar.' });
-		}
-	}
-
 	onMount(() => {
 		selectFromHash();
 		window.addEventListener('hashchange', selectFromHash);
@@ -104,26 +88,6 @@
 		});
 	}
 </script>
-
-{#snippet copyLinkButton(talk: Talk, talkYear: number, size = '')}
-	<button
-		type="button"
-		class="btn-icon shrink-0 cursor-pointer rounded-full preset-filled-primary-500 hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50 {size}"
-		aria-label="Copy link to {talk.title}"
-		title="Copy link to this talk"
-		onclick={() => copyTalkLink(talk, talkYear)}>
-		<!-- Font Awesome Free icon (CC BY 4.0), inlined as an SVG path at build time. -->
-		<svg
-			viewBox="0 0 {link.width} {link.height}"
-			fill="currentColor"
-			aria-hidden="true"
-			focusable="false"
-			class="size-3.5"
-			xmlns="http://www.w3.org/2000/svg">
-			<path d={link.svgPathData} />
-		</svg>
-	</button>
-{/snippet}
 
 <section aria-labelledby="events">
 	<h2 id="events" class="sr-only">Previous conferences</h2>
@@ -272,28 +236,23 @@
 									class="relative flex flex-col justify-between gap-3 card border-l-4 border-primary-500 preset-filled-surface-100-900 p-5 {talk.description
 										? 'transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:hover:translate-y-0'
 										: ''}">
-									<div class="flex items-start justify-between gap-3">
-										{#if talk.description}
-											<a
-												href="#{e.year}/{talkSlug(talk.title)}"
-												class="font-semibold hover:decoration-[0.1em] after:absolute after:inset-0 after:content-['']"
-												onclick={(event) => {
-													// Open it with the card's transition rather than via the hash change,
-													// unless it's being opened in a new tab or window.
-													if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-														return;
-													event.preventDefault();
-													showTalk(talk, e.year);
-												}}>
-												{talk.title}
-											</a>
-										{:else}
-											<span class="font-semibold">{talk.title}</span>
-										{/if}
-										{#if talk.description}
-											{@render copyLinkButton(talk, e.year, 'relative z-10 size-8 -mt-1 -mr-1')}
-										{/if}
-									</div>
+									{#if talk.description}
+										<a
+											href="#{e.year}/{talkSlug(talk.title)}"
+											class="font-semibold hover:decoration-[0.1em] after:absolute after:inset-0 after:content-['']"
+											onclick={(event) => {
+												// Open it with the card's transition rather than via the hash change,
+												// unless it's being opened in a new tab or window.
+												if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+													return;
+												event.preventDefault();
+												showTalk(talk, e.year);
+											}}>
+											{talk.title}
+										</a>
+									{:else}
+										<span class="font-semibold">{talk.title}</span>
+									{/if}
 									<div class="flex items-end justify-between gap-3">
 										{#if talk.speakerIds?.length}
 											<ul class="min-w-0 space-y-2">
@@ -390,24 +349,21 @@
 				class="vt-talk-dialog max-h-full w-full max-w-2xl space-y-4 overflow-y-auto card bg-surface-50-950 p-6 shadow-xl dark:border dark:border-surface-500">
 				<div class="flex items-start justify-between gap-4">
 					<Dialog.Title class="h3">{openTalk?.title}</Dialog.Title>
-					<div class="flex shrink-0 items-center gap-2">
-						{#if openTalk}{@render copyLinkButton(openTalk, openTalk.year)}{/if}
-						<Dialog.CloseTrigger
-							class="btn-icon cursor-pointer rounded-full preset-tonal hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-							aria-label="Close"
-							aria-keyshortcuts="Escape"
-							title="Close (Esc)">
-							<svg
-								viewBox="0 0 {xmark.width} {xmark.height}"
-								fill="currentColor"
-								aria-hidden="true"
-								focusable="false"
-								class="size-4"
-								xmlns="http://www.w3.org/2000/svg">
-								<path d={xmark.svgPathData} />
-							</svg>
-						</Dialog.CloseTrigger>
-					</div>
+					<Dialog.CloseTrigger
+						class="btn-icon shrink-0 cursor-pointer rounded-full preset-tonal hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
+						aria-label="Close"
+						aria-keyshortcuts="Escape"
+						title="Close (Esc)">
+						<svg
+							viewBox="0 0 {xmark.width} {xmark.height}"
+							fill="currentColor"
+							aria-hidden="true"
+							focusable="false"
+							class="size-4"
+							xmlns="http://www.w3.org/2000/svg">
+							<path d={xmark.svgPathData} />
+						</svg>
+					</Dialog.CloseTrigger>
 				</div>
 				<p class="font-semibold text-secondary-700-300">
 					{openTalk?.speaker} · DDD South West {openTalk?.year}

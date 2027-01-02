@@ -77,7 +77,11 @@
 									{talk.year}
 								</span>
 								<div class="min-w-0">
-									<a href={talk.href} class="anchor">{talk.title}</a>
+									{#if talk.href}
+										<a href={talk.href} class="anchor">{talk.title}</a>
+									{:else}
+										<span>{talk.title}</span>
+									{/if}
 									{#if talk.taglineThen}
 										<p class="text-xs text-surface-700-300">
 											<span class="sr-only">Then:</span>

@@ -48,7 +48,7 @@ describe('speaker directory', () => {
 		expect(find('panel')).toBeUndefined();
 	});
 
-	it('links to the talk details where there are some, else the year', () => {
+	it('links to the talk details, only where there are some', () => {
 		const directory = buildDirectory(
 			[
 				{
@@ -71,7 +71,7 @@ describe('speaker directory', () => {
 				photo: undefined,
 				talks: [
 					{ year: 2020, title: 'Engines', href: '/past-events#2020/engines' },
-					{ year: 2020, title: 'Notes', href: '/past-events#2020' }
+					{ year: 2020, title: 'Notes' }
 				]
 			}
 		]);
