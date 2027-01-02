@@ -57,7 +57,9 @@
 						{:else}
 							<span
 								class="flex size-16 shrink-0 items-center justify-center rounded-full preset-tonal-primary font-semibold"
-								aria-hidden="true">{initials(speaker.name)}</span>
+								aria-hidden="true">
+								{initials(speaker.name)}
+							</span>
 						{/if}
 						<div class="min-w-0">
 							<h3 class="h5">{speaker.name}</h3>

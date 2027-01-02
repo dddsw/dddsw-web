@@ -250,8 +250,9 @@
 				transition:scale={{ start: 0.5, duration: duration(bubbleOut), easing: backOut }}>
 				<p class="h5 leading-tight whitespace-nowrap">We don't track you!</p>
 				<p class="mt-1 text-sm">
-					<a href="/privacy-policy#analytics-cookies" class="anchor" onclick={dismiss}
-						>Find out more here</a>
+					<a href="/privacy-policy#analytics-cookies" class="anchor" onclick={dismiss}>
+						Find out more here
+					</a>
 				</p>
 				<button
 					type="button"

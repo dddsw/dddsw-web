@@ -92,7 +92,7 @@ Add `?preview=` to any address to see what's hidden. It only changes what's link
 
 Combine them with commas (`?preview=voting,schedule`). A preview lasts for the rest of the browser tab, and a previewed button has a dashed outline so it's never mistaken for the real one.
 
-To try a whole stage locally, edit `src/lib/milestones.ts` and run `npm run dev`. Don't commit it.
+To try a whole stage locally, edit `src/lib/milestones.ts` and run `npm run dev`. Don't commit it. For milestones that already have a date, you can instead start the dev server with `VITE_MILESTONES_NOW` set to an ISO date-time such as `2027-02-14T12:00:00Z`, and the site acts as if it were that moment.
 
 ## Running the year
 

@@ -5,6 +5,8 @@
  * `static/social-assets`, and saved in the repo.
  */
 
+import { cowViewBox } from './cow.ts';
+
 export type Scheme = 'orange' | 'ink';
 export type AssetKind = 'avatar' | 'banner' | 'post';
 
@@ -19,6 +21,8 @@ export interface SocialAsset {
 	height: number;
 	/** Whether the event name and year, as in the site header, sit under the cow. */
 	wordmark?: boolean;
+	/** Space at the top that the app covers with its own controls, so words start below it. */
+	coveredTop?: number;
 }
 
 export const schemes: { id: Scheme; label: string }[] = [
@@ -90,9 +94,25 @@ export const socialAssets: SocialAsset[] = [
 		label: 'Story',
 		use: 'Instagram and Facebook stories, and reels covers (9:16).',
 		width: 1080,
-		height: 1920
+		height: 1920,
+		coveredTop: 250
 	}
 ];
+
+const [, , cowWidth, cowHeight] = cowViewBox.split(' ').map(Number);
+/** A cow's height at a given width. */
+export const cowHeightAt = (width: number) => (width * cowHeight) / cowWidth;
+
+/** How wide the nearest of the fainter cows is, compared with the main cow. */
+export const firstFaintCow = 0.62;
+
+/** Where the main cow stands on a post: `margin` in from the right and bottom edges. */
+export function postCow({ width, height }: SocialAsset): { width: number; margin: number } {
+	return {
+		width: Math.min(width * 0.62, height * 0.95),
+		margin: Math.min(width, height) * 0.06
+	};
+}
 
 /** Where the images are served from, e.g. `/social-assets/square-post-orange.png`. */
 export const socialAssetsPath = '/social-assets';

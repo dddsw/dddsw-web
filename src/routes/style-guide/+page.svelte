@@ -42,6 +42,13 @@
 		onBrand: `btn preset-filled-surface-950-50 ${flipToWhite}`
 	};
 
+	const fields = {
+		textarea: 'textarea ring-surface-600-400',
+		select: 'select ring-surface-600-400',
+		expand:
+			'flex cursor-pointer list-none items-center justify-between gap-3 preset-tonal font-semibold hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50 [&::-webkit-details-marker]:hidden'
+	};
+
 	const cards = {
 		default: 'card preset-filled-surface-100-900 p-6',
 		callout: 'card tint-orange p-6',
@@ -101,8 +108,9 @@
 <!-- The classes to copy, shown under a sample. -->
 {#snippet classes(value: string)}
 	<code
-		class="block font-mono text-xs whitespace-normal [overflow-wrap:anywhere] text-surface-700-300"
-		>{value}</code>
+		class="block font-mono text-xs whitespace-normal [overflow-wrap:anywhere] text-surface-700-300">
+		{value}
+	</code>
 {/snippet}
 
 <!-- One sample with its name and classes. -->
@@ -305,8 +313,9 @@
 		)}
 
 		{#snippet outline()}
-			<a href="#buttons" class="{buttons.outline} btn-sm"
-				>Download <span aria-hidden="true">↓</span></a>
+			<a href="#buttons" class="{buttons.outline} btn-sm">
+				Download <span aria-hidden="true">↓</span>
+			</a>
 			<a href="#buttons" class={buttons.outline}>2019</a>
 		{/snippet}
 		{@render sample('Outline: repeated small actions and year links', buttons.outline, outline)}
@@ -329,8 +338,9 @@
 				{@render chevron(chevronRight)}<span class="sr-only">Next</span>
 			</button>
 			<button type="button" class="btn-icon btn-icon-sm cursor-pointer {flipToNavy}">
-				<span aria-hidden="true" class="text-lg leading-none">×</span><span class="sr-only"
-					>Close</span>
+				<span aria-hidden="true" class="text-lg leading-none">×</span><span class="sr-only">
+					Close
+				</span>
 			</button>
 		{/snippet}
 		{@render sample(
@@ -350,12 +360,53 @@
 		<p class="text-sm font-semibold">On the orange banner</p>
 		<div class="flex flex-wrap gap-3">
 			<a href="#buttons" class="{buttons.onBrand} btn-lg">Get your free ticket</a>
-			<a href="#buttons" class="btn preset-outlined-surface-950-50 btn-lg {flipToWhite}"
-				>Outlined beside it</a>
+			<a href="#buttons" class="btn preset-outlined-surface-950-50 btn-lg {flipToWhite}">
+				Outlined beside it
+			</a>
 		</div>
 		<code
-			class="block font-mono text-xs whitespace-normal [overflow-wrap:anywhere] text-surface-950"
-			>{buttons.onBrand}</code>
+			class="block font-mono text-xs whitespace-normal [overflow-wrap:anywhere] text-surface-950">
+			{buttons.onBrand}
+		</code>
+	</div>
+</section>
+
+<section aria-labelledby="forms" class="space-y-6">
+	<h2 id="forms" class="h2">Form fields</h2>
+	<p class="max-w-3xl">
+		Every field has a visible label above it. Extra help goes under the label and is tied to the
+		field with <code class="font-mono text-sm">aria-describedby</code>.
+	</p>
+	<div class="grid gap-8 lg:grid-cols-2">
+		<div class="space-y-2">
+			<label for="guide-text" class="block font-semibold">Text area</label>
+			<p id="guide-text-help" class="text-sm text-surface-700-300">Help for the field.</p>
+			<textarea
+				id="guide-text"
+				aria-describedby="guide-text-help"
+				rows="3"
+				class="{fields.textarea} leading-normal">Some words</textarea>
+			{@render classes(fields.textarea)}
+		</div>
+		<div class="space-y-2">
+			<label for="guide-select" class="block font-semibold">Select</label>
+			<select id="guide-select" class={fields.select}>
+				<option>Square post</option>
+				<option>Story</option>
+			</select>
+			{@render classes(fields.select)}
+		</div>
+		<div class="space-y-2">
+			<p class="text-sm font-semibold">Expandable panel: longer help that most people can skip</p>
+			<details class="group disclosure">
+				<summary class={fields.expand}>
+					Help and examples
+					<span aria-hidden="true" class="group-open:rotate-180">▾</span>
+				</summary>
+				<div class="mt-3 card preset-filled-surface-100-900 p-4 text-sm">The longer help.</div>
+			</details>
+			{@render classes(`details: group disclosure; summary: ${fields.expand}`)}
+		</div>
 	</div>
 </section>
 
@@ -369,8 +420,9 @@
 					{#each years as y (y)}
 						<Tabs.Trigger
 							value={y}
-							class="btn cursor-pointer preset-tonal hover:preset-filled-surface-950-50 data-[selected]:cursor-default data-[selected]:preset-filled-primary-500 data-[selected]:hover:preset-filled-primary-500"
-							>{y}</Tabs.Trigger>
+							class="btn cursor-pointer preset-tonal hover:preset-filled-surface-950-50 data-[selected]:cursor-default data-[selected]:preset-filled-primary-500 data-[selected]:hover:preset-filled-primary-500">
+							{y}
+						</Tabs.Trigger>
 					{/each}
 				</Tabs.List>
 				{#each years as y (y)}
@@ -386,10 +438,12 @@
 				defaultValue="Train"
 				class="rounded-container border border-surface-200-800 bg-surface-100-900 p-4 md:p-6">
 				<Tabs.List class="overflow-x-auto">
-					<Tabs.Trigger value="Train" class="shrink-0 cursor-pointer whitespace-nowrap"
-						><span aria-hidden="true">🚆</span> Train</Tabs.Trigger>
-					<Tabs.Trigger value="Bus" class="shrink-0 cursor-pointer whitespace-nowrap"
-						><span aria-hidden="true">🚌</span> Bus</Tabs.Trigger>
+					<Tabs.Trigger value="Train" class="shrink-0 cursor-pointer whitespace-nowrap">
+						<span aria-hidden="true">🚆</span> Train
+					</Tabs.Trigger>
+					<Tabs.Trigger value="Bus" class="shrink-0 cursor-pointer whitespace-nowrap">
+						<span aria-hidden="true">🚌</span> Bus
+					</Tabs.Trigger>
 					<Tabs.Indicator />
 				</Tabs.List>
 				<Tabs.Content value="Train" class="mt-4"><p>The train panel.</p></Tabs.Content>
@@ -505,14 +559,16 @@
 <section aria-labelledby="feedback" class="space-y-6">
 	<h2 id="feedback" class="h2">Dialogs and toasts</h2>
 	<div class="flex flex-wrap gap-3">
-		<button type="button" class={buttons.primary} onclick={() => (dialogOpen = true)}
-			>Open a dialog</button>
+		<button type="button" class={buttons.primary} onclick={() => (dialogOpen = true)}>
+			Open a dialog
+		</button>
 		<button
 			type="button"
 			class={buttons.outline}
 			onclick={() =>
-				toaster.success({ title: 'Copied', description: 'The URL is on your clipboard.' })}
-			>Success toast</button>
+				toaster.success({ title: 'Copied', description: 'The URL is on your clipboard.' })}>
+			Success toast
+		</button>
 		<button
 			type="button"
 			class={buttons.outline}
@@ -520,7 +576,9 @@
 				toaster.error({
 					title: "Couldn't copy",
 					description: 'Please right-click the image and copy its address instead.'
-				})}>Error toast</button>
+				})}>
+			Error toast
+		</button>
 	</div>
 	<Dialog open={dialogOpen} onOpenChange={(details) => (dialogOpen = details.open)}>
 		<Portal>

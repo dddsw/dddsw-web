@@ -89,8 +89,9 @@
 		<p>The call for papers is open, so you can submit your talk now.</p>
 		<a
 			href="/call-for-papers"
-			class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
-			>Go to the call for papers</a>
+			class="btn preset-filled-primary-500 no-underline btn-lg hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50">
+			Go to the call for papers
+		</a>
 	</section>
 {/if}
 

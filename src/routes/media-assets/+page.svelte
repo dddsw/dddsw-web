@@ -65,6 +65,10 @@
 			Ready-made backgrounds in our colours, each in orange and dark, with no text on them. Download
 			one and add your own words when you post.
 		</p>
+		<p>
+			Want the words on the image? The <a href="/media-assets/post-builder">post builder</a> adds them
+			for you.
+		</p>
 	</div>
 
 	{#each groups as group (group.kind)}
