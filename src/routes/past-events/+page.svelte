@@ -1,27 +1,74 @@
 <script lang="ts">
-	import { flushSync, onMount } from 'svelte';
-	import { tabTransition } from '#lib/viewTransitions.ts';
+	import { flushSync, onMount, tick } from 'svelte';
+	import { tabTransition, talkTransition } from '#lib/viewTransitions.ts';
 	import { replaceState } from '$app/navigation';
-	import { Tabs } from '@skeletonlabs/skeleton-svelte';
+	import { Dialog, Portal, Tabs } from '@skeletonlabs/skeleton-svelte';
+	import * as xmark from '@fortawesome/free-solid-svg-icons/faXmark';
 	import Cow from '#lib/components/Cow.svelte';
-	import { pastEvents } from '#lib/content/pastEvents.ts';
+	import { pastEvents, talkSlug, type Talk } from '#lib/content/pastEvents.ts';
+	import { pastSpeakers } from '#lib/content/pastSpeakers.ts';
+	import {
+		directoryHref,
+		initials,
+		speakerIdFor,
+		taglineAt,
+		talkSpeakers
+	} from '#lib/content/speakerDirectory.ts';
 	import { picture } from '#lib/images.ts';
 
 	let year = $state(String(pastEvents[0].year));
 
-	// Deep links like /past-events#2011 open that year's tab. The hash is kept in sync as people
-	// switch tabs, so the address bar can always be shared.
+	// The talk whose description is open in the talk dialog.
+	let openTalk: (Talk & { year: number }) | undefined = $state();
+	let openSpeakers = $derived(
+		(openTalk?.speakerIds ?? []).map((id) => ({
+			id,
+			...pastSpeakers[id],
+			// What they did when they gave this talk, not necessarily now.
+			tagline: taglineAt(openTalk!, id)
+		}))
+	);
+
+	// Deep links like /past-events#2011 open that year's tab, and /past-events#2025/advanced-debugging
+	// also opens that talk's details. The hash is kept in sync as people switch tabs and open talks,
+	// so the address bar can always be shared.
 	const knownYears = new Set(pastEvents.map((e) => String(e.year)));
 
 	function selectFromHash() {
-		const fromHash = window.location.hash.slice(1);
-		if (knownYears.has(fromHash)) year = fromHash;
+		const [fromHash, slug] = decodeURIComponent(window.location.hash.slice(1)).split('/');
+		if (!knownYears.has(fromHash)) return;
+		year = fromHash;
+		const event = pastEvents.find((e) => String(e.year) === fromHash)!;
+		const talk = slug ? event.talks?.find((t) => talkSlug(t.title) === slug) : undefined;
+		openTalk = talk?.description ? { ...talk, year: event.year } : undefined;
 	}
 
 	function onTabChange(value: string) {
-		const index = (y: string) => pastEvents.findIndex((e) => String(e.year) === y);
-		tabTransition(index(year), index(value), () => flushSync(() => (year = value)));
+		const trigger = (y: string) => document.querySelector(`[data-year-tab="${y}"]`);
+		tabTransition(trigger(year), trigger(value), () => flushSync(() => (year = value)));
 		replaceState(`#${value}`, {});
+	}
+
+	/** The card a talk's dialog grows out of, and shrinks back into. */
+	const talkCard = (talk: Talk, talkYear: number) =>
+		document.querySelector(`[data-talk="${CSS.escape(`${talkYear}/${talkSlug(talk.title)}`)}"]`);
+
+	function showTalk(talk: Talk, talkYear: number) {
+		talkTransition(talkCard(talk, talkYear), true, async () => {
+			flushSync(() => (openTalk = { ...talk, year: talkYear }));
+			// The dialog's contents mount a tick after it is told to open.
+			await tick();
+		});
+		replaceState(`#${talkYear}/${talkSlug(talk.title)}`, {});
+	}
+
+	function closeTalk() {
+		if (!openTalk) return;
+		talkTransition(talkCard(openTalk, openTalk.year), false, async () => {
+			flushSync(() => (openTalk = undefined));
+			await tick();
+		});
+		replaceState(`#${year}`, {});
 	}
 
 	onMount(() => {
@@ -49,7 +96,14 @@
 			{#each pastEvents as e (e.year)}
 				<Tabs.Trigger
 					value={String(e.year)}
-					class="btn cursor-pointer preset-tonal hover:preset-filled-surface-950-50 data-[selected]:cursor-default data-[selected]:preset-filled-primary-500 data-[selected]:hover:preset-filled-primary-500">
+					data-year-tab={e.year}
+					class="relative isolate btn cursor-pointer preset-tonal hover:preset-filled-surface-950-50 data-[selected]:cursor-default data-[selected]:preset-filled-primary-500 data-[selected]:bg-transparent! data-[selected]:hover:preset-filled-primary-500">
+					<!-- The orange pill is its own element so it can slide between years. -->
+					{#if year === String(e.year)}
+						<span
+							aria-hidden="true"
+							class="vt-tab-pill absolute inset-0 -z-10 rounded-base bg-primary-500"></span>
+					{/if}
 					<span id={String(e.year)}>{e.year}</span>
 				</Tabs.Trigger>
 			{/each}
@@ -57,55 +111,71 @@
 		{#each pastEvents as e (e.year)}
 			<Tabs.Content value={String(e.year)} class="vt-tab-panel mt-8 space-y-10">
 				<header
-					class="space-y-6 card bg-surface-950 p-6 text-surface-50 md:p-10 dark:border dark:border-surface-700 dark:bg-surface-900">
-					<div class="flex flex-wrap items-center justify-between gap-6">
+					class="grid grid-cols-1 gap-6 card bg-surface-950 p-6 text-surface-50 md:p-10 lg:grid-cols-[1fr_20rem] lg:gap-10 dark:border dark:border-surface-700 dark:bg-surface-900">
+					<div class="space-y-4">
 						<div class="space-y-2">
-							<p class="font-heading text-6xl leading-none text-primary-400 md:text-8xl">
-								{e.year}
-							</p>
+							<div class="flex items-center justify-between gap-4 sm:justify-start sm:gap-8">
+								<p class="font-heading text-6xl leading-none text-primary-400 md:text-8xl">
+									{e.year}
+								</p>
+								{#if e.logo}
+									<!-- The box hugs the logo, so the padding is even all round. -->
+									<div
+										class={[
+											'flex h-16 w-fit max-w-32 items-center justify-center md:h-24 md:max-w-56',
+											!e.logoHasBackground &&
+												'overflow-hidden rounded-base bg-white p-1.5 md:rounded-container md:p-2'
+										]}>
+										<enhanced:img
+											src={picture(e.logo)}
+											alt="{e.title} logo"
+											class="h-full w-auto max-w-full object-contain" />
+									</div>
+								{:else}
+									<Cow class="h-11 w-auto text-primary-500 md:h-20" title="{e.title} logo" />
+								{/if}
+							</div>
 							<h3 class="h3">{e.title}</h3>
 						</div>
-						{#if e.logo}
-							<!-- The box hugs the logo, so the padding is even all round. -->
-							<div
-								class="flex h-28 w-fit max-w-56 items-center justify-center overflow-hidden rounded-container bg-white p-2">
-								<enhanced:img
-									src={picture(e.logo)}
-									alt="{e.title} logo"
-									class="h-full w-auto max-w-full object-contain" />
-							</div>
-						{:else}
-							<Cow class="h-24 w-auto text-primary-500" title="{e.title} logo" />
+						<p class="max-w-3xl text-lg">{e.summary}</p>
+						{#if e.note}
+							<p
+								class="max-w-3xl border-l-4 border-primary-400 pl-4 text-sm text-surface-300 italic">
+								{e.note}
+							</p>
 						{/if}
+						{#if e.url}<a href={e.url} rel="noopener">More about {e.title}</a>{/if}
 					</div>
-					<dl class="grid gap-6 sm:grid-cols-2">
+					<!-- Phones: when and website side by side, then where. Tablets: a row. Desktop: a column. -->
+					<dl
+						class="grid grid-cols-[1fr_auto] content-start gap-4 sm:grid-cols-[auto_1fr_auto] sm:gap-8 lg:grid-cols-1 lg:gap-4 lg:border-l lg:border-surface-700 lg:pl-10">
 						{#if e.date}
 							<div>
 								<dt class="text-sm font-semibold tracking-wide text-primary-400 uppercase">When</dt>
-								<dd class="text-lg">{formatDate(e.date)}</dd>
+								<dd>{formatDate(e.date)}</dd>
 							</div>
 						{/if}
 						{#if e.venue}
-							<div>
+							<div class="max-sm:order-last max-sm:col-span-2">
 								<dt class="text-sm font-semibold tracking-wide text-primary-400 uppercase">
 									Where
 								</dt>
-								<dd class="text-lg">{e.venue}</dd>
+								<dd class="text-balance">{e.venue}</dd>
+							</div>
+						{/if}
+						{#if e.archiveUrl}
+							<div>
+								<dt class="text-sm font-semibold tracking-wide text-primary-400 uppercase">
+									Website
+								</dt>
+								<dd>
+									<a href={e.archiveUrl} rel="noopener" class="underline">
+										Internet Archive<span class="sr-only"> copy of the {e.year} website</span>
+									</a>
+								</dd>
 							</div>
 						{/if}
 					</dl>
-					<p class="max-w-3xl text-lg">{e.summary}</p>
-					{#if e.note}
-						<p class="max-w-3xl border-l-4 border-primary-400 pl-4 text-sm text-surface-300 italic">
-							{e.note}
-						</p>
-					{/if}
-					{#if e.archiveUrl}
-						<a href={e.archiveUrl} rel="noopener" class="underline">
-							See the {e.year} website in the Internet Archive
-						</a>
-					{/if}
-					{#if e.url}<a href={e.url} rel="noopener">More about {e.title}</a>{/if}
 				</header>
 
 				{#if e.sponsors || e.committee}
@@ -120,13 +190,15 @@
 										<li>
 											{#if sponsor.url}
 												<a
-													class="btn preset-filled-primary-500 transition btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
+													class="btn preset-filled-primary-500 whitespace-normal transition btn-sm hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
 													href={sponsor.url}
 													rel="noopener">
 													{sponsor.name}
 												</a>
 											{:else}
-												<span class="chip preset-outlined-surface-400-600">{sponsor.name}</span>
+												<span class="chip preset-outlined-surface-400-600 whitespace-normal">
+													{sponsor.name}
+												</span>
 											{/if}
 										</li>
 									{/each}
@@ -138,13 +210,11 @@
 								class="space-y-3 card preset-filled-surface-100-900 p-6"
 								aria-label="Committee">
 								<h4 class="h5">Committee</h4>
-								<ul class="space-y-1">
+								<ul class="flex flex-wrap gap-2">
 									{#each e.committee as member (member.name)}
-										<li>
-											<span class="font-semibold">{member.name}</span>
-											{#if member.role}<span class="text-surface-600-400">
-													· {member.role}
-												</span>{/if}
+										<!-- Some roles, like some sponsors, are long: let them wrap on narrow screens. -->
+										<li class="chip preset-outlined-surface-400-600 whitespace-normal">
+											{member.name}{#if member.role}&nbsp;· {member.role}{/if}
 										</li>
 									{/each}
 								</ul>
@@ -178,9 +248,78 @@
 						<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 							{#each e.talks as talk (talk.speaker + talk.title)}
 								<li
-									class="flex flex-col justify-between gap-3 card border-l-4 border-primary-500 preset-filled-surface-100-900 p-5">
-									<span class="font-semibold">{talk.title}</span>
-									<span class="text-sm font-semibold text-secondary-700-300">{talk.speaker}</span>
+									data-talk="{e.year}/{talkSlug(talk.title)}"
+									class="relative flex flex-col justify-between gap-3 card border-l-4 border-primary-500 preset-filled-surface-100-900 p-5 {talk.description
+										? 'transition hover:-translate-y-0.5 hover:shadow-lg motion-reduce:hover:translate-y-0'
+										: ''}">
+									{#if talk.description}
+										<a
+											href="#{e.year}/{talkSlug(talk.title)}"
+											class="font-semibold hover:decoration-[0.1em] after:absolute after:inset-0 after:content-['']"
+											onclick={(event) => {
+												// Open it with the card's transition rather than via the hash change,
+												// unless it's being opened in a new tab or window.
+												if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+													return;
+												event.preventDefault();
+												showTalk(talk, e.year);
+											}}>
+											{talk.title}
+										</a>
+									{:else}
+										<span class="font-semibold">{talk.title}</span>
+									{/if}
+									<div class="flex items-end justify-between gap-3">
+										{#if talk.speakerIds?.length}
+											<ul class="min-w-0 space-y-2">
+												{#each talk.speakerIds.map( (id) => ({ id, ...pastSpeakers[id], tagline: taglineAt(talk, id) }) ) as speaker (speaker.id)}
+													<li class="flex items-center gap-3">
+														{#if speaker.photo}
+															<div class="size-10 shrink-0 overflow-hidden rounded-full">
+																<enhanced:img
+																	src={picture(speaker.photo)}
+																	alt=""
+																	loading="lazy"
+																	class="size-full object-cover" />
+															</div>
+														{:else}
+															<span
+																class="flex size-10 shrink-0 items-center justify-center rounded-full preset-tonal-primary text-xs font-semibold"
+																aria-hidden="true">
+																{initials(speaker.name)}
+															</span>
+														{/if}
+														<div class="min-w-0">
+															<a
+																href={directoryHref(speaker.id)}
+																class="relative z-10 text-sm font-semibold text-secondary-700-300 hover:decoration-[0.1em]"
+																title="All talks by {speaker.name}">
+																{speaker.name}
+															</a>
+															{#if speaker.tagline}
+																<p
+																	class="line-clamp-2 text-xs text-surface-700-300"
+																	title={speaker.tagline}>
+																	{speaker.tagline}
+																</p>
+															{/if}
+														</div>
+													</li>
+												{/each}
+											</ul>
+										{:else if talkSpeakers(talk).length}
+											<a
+												href={directoryHref(speakerIdFor(talk.speaker))}
+												class="relative z-10 text-sm font-semibold text-secondary-700-300 hover:decoration-[0.1em]"
+												title="All talks by {talk.speaker}">
+												{talk.speaker}
+											</a>
+										{:else}
+											<span class="text-sm font-semibold text-secondary-700-300">
+												{talk.speaker}
+											</span>
+										{/if}
+									</div>
 								</li>
 							{/each}
 						</ul>
@@ -214,3 +353,71 @@
 		{/each}
 	</Tabs>
 </section>
+
+<Dialog
+	open={!!openTalk}
+	onOpenChange={(details) => !details.open && closeTalk()}
+	initialFocusEl={() => document.querySelector('.vt-talk-dialog [data-part="close-trigger"]')}>
+	<Portal>
+		<Dialog.Backdrop class="fixed inset-0 z-40 bg-surface-950/60" />
+		<Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-4">
+			<Dialog.Content
+				class="vt-talk-dialog max-h-full w-full max-w-2xl space-y-4 overflow-y-auto card bg-surface-50-950 p-6 shadow-xl dark:border dark:border-surface-500">
+				<div class="flex items-start justify-between gap-4">
+					<Dialog.Title class="h3">{openTalk?.title}</Dialog.Title>
+					<Dialog.CloseTrigger
+						class="btn-icon shrink-0 cursor-pointer rounded-full preset-tonal hover:preset-filled-surface-950-50 focus-visible:preset-filled-surface-950-50"
+						aria-label="Close"
+						aria-keyshortcuts="Escape"
+						title="Close (Esc)">
+						<svg
+							viewBox="0 0 {xmark.width} {xmark.height}"
+							fill="currentColor"
+							aria-hidden="true"
+							focusable="false"
+							class="size-4"
+							xmlns="http://www.w3.org/2000/svg">
+							<path d={xmark.svgPathData} />
+						</svg>
+					</Dialog.CloseTrigger>
+				</div>
+				<p class="font-semibold text-secondary-700-300">
+					{openTalk?.speaker} · DDD South West {openTalk?.year}
+				</p>
+				<Dialog.Description class="whitespace-pre-wrap">{openTalk?.description}</Dialog.Description>
+				{#each openSpeakers as speaker (speaker.name)}
+					<section
+						class="space-y-3 border-t border-surface-300-700 pt-4"
+						aria-label="About {speaker.name}">
+						<div class="flex items-center gap-4">
+							{#if speaker.photo}
+								<div class="size-20 shrink-0 overflow-hidden rounded-full">
+									<enhanced:img
+										src={picture(speaker.photo)}
+										alt=""
+										class="size-full object-cover" />
+								</div>
+							{/if}
+							<div>
+								<h4 class="h5">{speaker.name}</h4>
+								<a href={directoryHref(speaker.id)} class="anchor text-sm">
+									All talks by {speaker.name}
+								</a>
+								{#if speaker.tagline}
+									<p class="text-sm font-semibold text-secondary-700-300">{speaker.tagline}</p>
+								{/if}
+							</div>
+						</div>
+						{#if speaker.bio}
+							<p class="whitespace-pre-wrap">{speaker.bio}</p>
+						{/if}
+					</section>
+				{/each}
+				<!-- Touch screens have no Esc key, and tapping outside is the norm there. -->
+				<p class="hidden text-sm text-surface-700-300 pointer-fine:block">
+					Press <kbd class="kbd">Esc</kbd> or click outside to close.
+				</p>
+			</Dialog.Content>
+		</Dialog.Positioner>
+	</Portal>
+</Dialog>
